@@ -248,18 +248,6 @@ nav.top a:hover::after,nav.top a:focus-visible::after{transform:scaleX(1)}
 #s1 .bar .flash{position:absolute;left:-1px;top:-3px;width:2px;height:8px;background:var(--node-glow);opacity:0}
 #s1 .bar .flash.go{animation:barFlash .45s ease-out both}
 @keyframes barFlash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
-#s1 .gesture-cluster{position:absolute;right:56px;bottom:26px;z-index:5;display:flex;align-items:flex-end;gap:16px;text-align:right}
-#s1 .gesture-cluster .side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-#s1 .gesture-cluster .privacy{font-size:11px;color:var(--night-mut);letter-spacing:.04em;line-height:1.7;max-width:220px}
-#g-status{font-size:11px;color:var(--accent-gold);letter-spacing:.03em;line-height:1.6;max-width:240px;text-align:right;min-height:1.6em}
-#g-debug{margin-top:4px;font-size:10px;color:var(--night-mut)}
-#g-debug-btn{border:1px solid var(--hair-night);padding:2px 8px;color:var(--night-mut);font-size:10px}
-#g-debug-out{display:none;margin:6px 0 0;padding:8px;max-width:260px;text-align:left;white-space:pre-wrap;
-  background:rgba(6,8,15,.9);border:1px solid var(--hair-night);color:var(--accent-gold);font:10px/1.6 monospace}
-#g-debug.open #g-debug-out{display:block}
-#cam-preview{display:none;width:220px;height:280px;border:1px solid var(--hair-night);border-radius:2px;
-  background:var(--night-bg2);flex:none}
-#cam-preview.on{display:block}
 #cam-video{display:none}
 /* 浮尘（S1/S2 夜间氛围） */
 .mote{position:absolute;border-radius:50%;background:var(--accent-gold);pointer-events:none;
@@ -437,7 +425,6 @@ footer .cr{margin-top:10px;font-size:11px;color:var(--paper-mut);font-family:var
   #s1 .s1-cols{padding:80px 36px 48px}
   #s1 .s1-left{padding-right:32px}
   #s1 .s1-right{padding-left:32px}
-  #s1 .gesture-cluster{right:36px}
   #overseas .label{left:36px}
   footer{padding:30px 36px}
   .node{width:160px}
@@ -469,9 +456,6 @@ footer .cr{margin-top:10px;font-size:11px;color:var(--paper-mut);font-family:var
   #s1 .panel{height:206px}
   #s1 .pstate{padding:44px 18px 20px;gap:18px}
   #s1 .progress-block{margin-top:18px}
-  #s1 .gesture-cluster{right:24px;bottom:18px}
-  #s1 .gesture-cluster .privacy{max-width:170px}
-  #cam-preview{width:140px;height:178px}
   #s2,#s3,#s4{padding:72px 24px}
   #s2 .credit{white-space:normal}
   #s2 .demo{margin-top:64px}
@@ -605,12 +589,6 @@ h2 em{font-style:normal;color:var(--seal)}
 #s1 .bar{background:rgba(176,138,78,.18)}
 #s1 .bar .fill{background:linear-gradient(270deg,#B08A4E,rgba(176,138,78,.4))}
 #s1 .bar .flash{background:var(--seal)}
-#s1 .gesture-cluster{left:6%;right:auto;bottom:24px;flex-direction:column;align-items:flex-start;gap:8px;text-align:left}
-#s1 .gesture-cluster .side{align-items:flex-start;text-align:left}
-#s1 .gesture-cluster .privacy{max-width:430px;font-size:10px;line-height:1.5;color:var(--paper-mut)}
-#g-status{text-align:left;max-width:430px;font-size:10px;color:var(--paper-mut)}
-#cam-preview{display:none}
-#s1 .gesture-cluster:has(#g-debug.open) #cam-preview{display:block;position:absolute;left:0;bottom:112px;width:160px;height:204px;border-color:var(--hair-paper-img)}
 #s2 .anchor-img{display:none}
 
 /* ── S2 四条业务线（A 的四宫格装裱卡）+ 星火引擎降为能力注脚 ── */
@@ -689,10 +667,6 @@ footer nav a:hover{color:var(--seal)}
   #s1 .panel{height:200px}
   #s1 .progress-block{margin-top:12px}
   #s1 .pstate{padding:32px 18px 16px;gap:12px}
-  #s1 .gesture-cluster{left:24px;right:auto;bottom:10px;gap:6px}
-  #s1 .gesture-cluster .privacy{display:none}
-  #g-status{max-width:88vw}
-  #cam-preview{width:140px;height:178px}
   .biz4{grid-template-columns:repeat(2,1fr);gap:12px}
   .biz4 .nm{font-size:16px}
   #s2,#s3,#s4{padding:72px 24px}
@@ -796,15 +770,6 @@ footer nav a:hover{color:var(--seal)}
           <div class="bar"><div class="fill" id="s1-fill"><span class="flash" id="s1-flash"></span></div></div>
         </div>
       </div>
-    </div>
-  </div>
-  <div class="gesture-cluster">
-    <canvas id="cam-preview" width="220" height="280" aria-hidden="true"></canvas>
-    <div class="side">
-      <div class="privacy">手势识别在您的浏览器本地完成，画面不上传任何服务器。伸出 1 / 2 / 3 根手指切换主张，4 根以上看完整联合介绍，挥手归零。</div>
-      <div id="g-status">点「启用手势」后，这里会显示识别到的手指数。</div>
-      <button class="gbtn" id="gbtn-s1" type="button">启用手势</button>
-      <div id="g-debug"><button id="g-debug-btn" type="button">诊断详情 ▾</button><pre id="g-debug-out"></pre></div>
     </div>
   </div>
 </section>
@@ -1081,9 +1046,8 @@ function onScroll(){
   progressLine.style.transform="scaleX("+(doc>0?y/doc:0)+")";
   var bTop=s3.getBoundingClientRect().top+y;
   setPaper(y+vh*0.5>bTop);
-  var r0=s0.getBoundingClientRect(),r1=s1.getBoundingClientRect();
+  var r0=s0.getBoundingClientRect();
   s0Active=r0.bottom>vh*0.3&&r0.top<vh*0.7;
-  s1Active=r1.bottom>vh*0.3&&r1.top<vh*0.7;
   scrollMap();
 }
 window.addEventListener("scroll",onScroll,{passive:true});
@@ -1177,9 +1141,9 @@ $("#cta-btn").addEventListener("click",function(e){e.preventDefault()});
 /* ══ 交互引擎：open / depth 双状态机 · 四通道共写 · 共享手势实例 ══ */
 var AX=19*Math.PI/180,CX=0.234,CY=0.694; /* 实测轴线 19°（CSS 渐变角 71deg），束体中心 (0.234,0.694) */
 var openState={v:0},depthState={v:0};
-var gestureOpen=0,gestureDepth=0,gestureHands=0,gestureActive=false;
+var gestureOpen=0,gestureHands=0,gestureActive=false;
 var openGArmed=true,openSwept=false;
-var s0Active=true,s1Active=false;
+var s0Active=true;
 function clamp01(x){return x<0?0:x>1?1:x}
 
 /* ── S0 渲染：mask 擦除 / 标题 / 星点 / 握持菱形 / 扫光 ── */
@@ -1354,37 +1318,17 @@ s1.addEventListener("pointermove",function(e){
   s1.addEventListener("touchend",function(){sx=null;mode=null},{passive:true});
 })();
 
-/* ── 共享 MediaPipe Hands：单实例单流，点击后才初始化 ── */
-var hands=null,camStream=null,gestureState="idle",wristHist=[];
-/* 手指根数 → 问题映射（一根手指一个问题） */
-var FINGER_DEPTH=[0.12,0.48,0.82]; /* 1→01, 2→02, 3→03 */
-var handLast=-1,handStable=0,handApplied=-1,gestureDepthTarget=0,waveCoolUntil=0;
-function countFingers(lm){
-  var wrist=lm[0],n=0;
-  var tips=[8,12,16,20],pips=[6,10,14,18];
-  for(var i=0;i<4;i++){
-    var dt=Math.hypot(lm[tips[i]].x-wrist.x,lm[tips[i]].y-wrist.y);
-    var dp=Math.hypot(lm[pips[i]].x-wrist.x,lm[pips[i]].y-wrist.y);
-    if(dt>dp*1.18)n++;
-  }
-  /* 拇指：指尖 4 相对掌指关节 2 与手腕的横向分离 */
-  var tx=lm[4].x-wrist.x,ty=lm[4].y-wrist.y;
-  var bx=lm[2].x-wrist.x,by=lm[2].y-wrist.y;
-  if(Math.hypot(tx,ty)>Math.hypot(bx,by)*1.12)n++;
-  return n;
-}
-var gbtnS0=$("#gbtn-s0"),gbtnS1=$("#gbtn-s1"),camVid=$("#cam-video"),camCv=$("#cam-preview");
-var gStatus=$("#g-status");
+/* ── 共享 MediaPipe Hands：单实例单流，点击后才初始化（仅服务 S0 卷轴） ── */
+var hands=null,camStream=null,gestureState="idle";
+var gbtnS0=$("#gbtn-s0"),camVid=$("#cam-video");
 var MP_BASE="assets/mp/";
 function setBtns(st){
-  [gbtnS0,gbtnS1].forEach(function(b){
-    b.classList.remove("off","live","hide");b.disabled=false;
-    if(st==="loading"){b.textContent="启用手势";b.disabled=true}
-    else if(st==="on"){b.textContent="手势已启用";b.classList.add("live");b.disabled=true}
-    else if(st==="off"){b.textContent="手势不可用";b.classList.add("off");b.disabled=true}
-    else{b.textContent="启用手势"}
-  });
-  if(st==="on")gbtnS1.classList.add("hide");
+  var b=gbtnS0;
+  b.classList.remove("off","live","hide");b.disabled=false;
+  if(st==="loading"){b.textContent="启用手势";b.disabled=true}
+  else if(st==="on"){b.textContent="手势已启用";b.classList.add("live");b.disabled=true}
+  else if(st==="off"){b.textContent="手势不可用";b.classList.add("off");b.disabled=true}
+  else{b.textContent="启用手势"}
 }
 function loadScript(src){
   return new Promise(function(res,rej){
@@ -1396,10 +1340,6 @@ function loadScript(src){
 function enableGestures(){
   if(gestureState==="loading"||gestureState==="on")return;
   gestureState="loading";setBtns("loading");
-  if(gStatus)gStatus.textContent="正在加载识别模型并请求摄像头…";
-  var handshake=setTimeout(function(){
-    if(gestureState==="loading"&&gStatus)gStatus.textContent="加载较慢 · 请稍候，或改用滚动 / 鼠标 / 触摸";
-  },10000);
   var chain=window.Hands?Promise.resolve():loadScript(MP_BASE+"hands.js");
   var ready=chain.then(function(){
     return navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:"user"},audio:false});
@@ -1422,49 +1362,22 @@ function enableGestures(){
     }});
     hands.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:0.6,minTrackingConfidence:0.5});
     hands.onResults(onHands);
-    if(gStatus)gStatus.textContent="识别引擎初始化中 · 请稍候…";
     /* 关键：必须等 wasm 运行时 initialize() 完成才能 send()。
        未就绪时 send() 会触发 Aborted(native code called abort())，且 Emscripten 永久报废。 */
     return typeof hands.initialize==="function"?Promise.resolve(hands.initialize()):Promise.resolve();
   }).then(function(){
     gestureState="on";gestureActive=true;setBtns("on");
-    clearTimeout(handshake);
-    if(gStatus)gStatus.textContent="识别引擎已就绪 · 请伸手到画面中";
-    camCv.classList.add("on");
     window.__sceneCamStream=camStream;   /* 供新 S0 复用同一路摄像头，避免第二路 wasm */
     pump();
     return true;
   }).catch(function(e){
     gestureState="off";gestureActive=false;setBtns("off");
-    clearTimeout(handshake);
-    if(gStatus)gStatus.textContent="手势不可用 · 请改用滚动 / 鼠标 / 触摸";
-    camCv.classList.remove("on");
     if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}
     throw e;
   });
   return ready;
 }
 gbtnS0.addEventListener("click",enableGestures);
-gbtnS1.addEventListener("click",enableGestures);
-/* 诊断面板：真机可展开，一眼看卡在哪一步 */
-(function(){
-  var box=$("#g-debug"),btn=$("#g-debug-btn"),out=$("#g-debug-out");
-  if(!box||!btn||!out)return;
-  btn.addEventListener("click",function(){box.classList.toggle("open")});
-  setInterval(function(){
-    if(!box.classList.contains("open"))return;
-    out.textContent=
-      "手势状态: "+gestureState+"\n"+
-      "SIMD支持: "+window.__simdOK+"\n"+
-      "send 调用: "+diagSend+"  成功: "+diagSendOk+"  失败: "+diagSendFail+"\n"+
-      "识别回调帧: "+diagFrames+"\n"+
-      "检测手数: "+gestureHands+"\n"+
-      "手指根数: "+handLast+"  稳定帧: "+handStable+"\n"+
-      "目标档位: "+gestureDepthTarget+"\n"+
-      "S1活跃: "+s1Active+"\n"+
-      "最后错误: "+(diagLastErr||"无");
-  },400);
-})();
 var diagSend=0,diagSendOk=0,diagSendFail=0,diagFrames=0,diagLastErr="";
 function pump(){
   if(gestureState!=="on")return;
@@ -1472,15 +1385,12 @@ function pump(){
     diagSend++;
     hands.send({image:camVid}).then(function(){
       diagSendOk++;
-      if(gStatus&&diagSendOk<=2)gStatus.textContent="识别引擎已就绪 · 请伸手到画面中";
       setTimeout(pump,33);
     }).catch(function(e){
       diagSendFail++;diagLastErr=String(e&&e.message||e).slice(0,60);
       /* 连续失败：明确报引擎错误，停止空转（不能静默重试） */
       if(diagSendFail>=6){
         gestureState="off";gestureActive=false;setBtns("off");
-        camCv.classList.remove("on");
-        if(gStatus)gStatus.textContent="识别引擎故障（"+diagLastErr+"）· 请改用滚动 / 鼠标 / 触摸";
         return;
       }
       setTimeout(pump,200);
@@ -1523,83 +1433,6 @@ function onHands(res){
     });
     window.__sceneOpenRaw=openTip;   /* 诊断：控制台输入 __sceneOpenRaw 看实测张开比 */
   }
-  /* depth：伸出手指根数 → 问题（1/2/3 根 → 01/02/03，4-5 根 → 满值，挥手 → 归零） */
-  if(lms.length>=1){
-    var l=lms[0],now=performance.now();
-    var n=countFingers(l);
-    if(n===handLast){handStable++}else{handLast=n;handStable=0}
-    /* 挥手检测：收紧到 0.28 位移 + 2 次翻转 + 300ms 窗，抬手/微调不误触发 */
-    wristHist.push({t:now,x:l[0].x});
-    while(wristHist.length&&now-wristHist[0].t>300)wristHist.shift();
-    var waved=false;
-    if(wristHist.length>4&&now>waveCoolUntil){
-      var xs=wristHist.map(function(h){return h.x});
-      var pi=xs.indexOf(Math.max.apply(null,xs)),ti=xs.indexOf(Math.min.apply(null,xs));
-      var mid=(pi>0&&pi<xs.length-1)?pi:((ti>0&&ti<xs.length-1)?ti:-1);
-      if(mid>0){
-        var before=xs[mid]-xs[0],after=xs[xs.length-1]-xs[mid];
-        if(before*after<0&&Math.abs(after)>0.28&&now-wristHist[mid].t<260)waved=true;
-      }
-    }
-    if(waved&&s1Active){
-      wristHist.length=0;waveCoolUntil=now+900;
-      handLast=-1;handStable=0;handApplied=-1;gestureDepth=0;gestureDepthTarget=0;
-      depthArmed=false;collapsing=true;applyPanel();setDepth(0);
-      if(gStatus)gStatus.textContent="挥手归零";
-      setTimeout(function(){collapsing=false;applyPanel();setStage(0)},420);
-    }
-    /* 手指根数稳定 3 帧才映射；仅当根数"变化"时触发，避免满值后持续举着手反复触发 outro */
-    if(!waved&&handStable>=3&&n!==handApplied){
-      handApplied=n;
-      gestureDepthTarget=n<=0?0:(n<=3?FINGER_DEPTH[n-1]:1);
-      /* 手指根数是离散状态：直接到位，不用连续平滑（否则百分比滞后、问题切档慢半拍） */
-      gestureDepth=gestureDepthTarget;
-      if(s1Active){
-        if(n===0){if(gStatus)gStatus.textContent="0 根 · 已归零"}
-        else{
-          var targetStage=n<=3?n-1:2;
-          if(gStatus)gStatus.textContent="已识别 "+n+" 根手指 → 主张 0"+(targetStage+1)+(n>3?" · 完整联合介绍":"");
-        }
-      }
-      if(n>=4){
-        /* 满值：表演结束后让手势目标回落，避免持续举着手卡住 */
-        setTimeout(function(){gestureDepthTarget=0;gestureDepth=0},1400);
-      }
-    }
-    if(s1Active&&!collapsing)setDepth(gestureDepth);
-  }else if(s1Active&&gStatus){gStatus.textContent="未检测到手 · 请伸手到画面中"}
-  if(s1Active)drawPreview(lms);
-}
-/* ── 220×280 鎏金星宿预览窗：灰度画面 + 21 关键点，无 HUD 无坐标 ── */
-var camCtx=camCv.getContext("2d"),camDpr=Math.min(window.devicePixelRatio||1,2);
-camCv.width=220*camDpr;camCv.height=280*camDpr;
-var BONES=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],
-           [9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
-function drawPreview(lms){
-  var w=220,h=280,vw=camVid.videoWidth||640,vh=camVid.videoHeight||480;
-  var sc=Math.max(w/vw,h/vh),dw=vw*sc,dh=vh*sc,ox=(w-dw)/2,oy=(h-dh)/2;
-  camCtx.setTransform(camDpr,0,0,camDpr,0,0);
-  camCtx.clearRect(0,0,w,h);
-  camCtx.save();
-  camCtx.translate(w,0);camCtx.scale(-1,1);
-  camCtx.filter="grayscale(1) contrast(0.85) brightness(0.8)";
-  camCtx.drawImage(camVid,ox,oy,dw,dh);
-  camCtx.filter="none";
-  camCtx.fillStyle="rgba(6,8,15,.3)";camCtx.fillRect(0,0,w,h);
-  lms.forEach(function(l){
-    camCtx.strokeStyle="rgba(201,164,92,.55)";camCtx.lineWidth=1;
-    BONES.forEach(function(bn){
-      camCtx.beginPath();
-      camCtx.moveTo(ox+l[bn[0]].x*dw,oy+l[bn[0]].y*dh);
-      camCtx.lineTo(ox+l[bn[1]].x*dw,oy+l[bn[1]].y*dh);
-      camCtx.stroke();
-    });
-    camCtx.fillStyle="#C9A45C";
-    l.forEach(function(p){
-      camCtx.beginPath();camCtx.arc(ox+p.x*dw,oy+p.y*dh,1.6,0,6.2832);camCtx.fill();
-    });
-  });
-  camCtx.restore();
 }
 window.addEventListener("resize",function(){window.__buildStars();renderS0();renderS1()});
 renderS0();renderS1();
