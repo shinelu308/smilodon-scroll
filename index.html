@@ -1329,6 +1329,7 @@ function pump(){
 }
 function palm(l){return{x:(l[0].x+l[9].x)/2,y:(l[0].y+l[9].y)/2}}
 function D2(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function D3(a,b){return Math.hypot(a.x-b.x,a.y-b.y,(a.z||0)-(b.z||0))}
 function onHands(res){
   diagFrames++;
   var lms=res.multiHandLandmarks||[];
@@ -1349,15 +1350,18 @@ function onHands(res){
     if(s0Active)setOpen(gestureOpen);
     if(openState.v>=0.98)openGArmed=false;
   }
-  /* 新 S0 卷轴共用本单例：单手张开度 → 展开，食指位置 → 光点指针 */
+  /* 新 S0 卷轴共用本单例：单手张开度 → 展开，食指位置 → 光点指针
+     用 3D 距离（含 z 深度）抵消正手掌心朝镜头时指尖被透视压短；
+     阈值按真实掌心全开 ~1.6 掌长、握拳 ~0.9 掌长标定，掌心/手背都能满开。 */
   if(lms.length>=1&&window.__sceneFromHands){
     var l=lms[0];
-    var tip=[4,8,12,16,20],base=D2(l[0],l[9])||1;
-    var openTip=tip.reduce(function(s,k){return s+D2(l[k],l[0])},0)/5/base;
+    var tip=[4,8,12,16,20],base=D3(l[0],l[9])||1;
+    var openTip=tip.reduce(function(s,k){return s+D3(l[k],l[0])},0)/5/base;
     window.__sceneFromHands({
-      open:clamp01((openTip-0.9)/1.1),
+      open:clamp01((openTip-0.85)/0.6),
       x:l[8].x,y:l[8].y,t:performance.now()
     });
+    window.__sceneOpenRaw=openTip;   /* 诊断：控制台输入 __sceneOpenRaw 看实测张开比 */
   }
   /* depth：伸出手指根数 → 问题（1/2/3 根 → 01/02/03，4-5 根 → 满值，挥手 → 归零） */
   if(lms.length>=1){
