@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>当消费者问 AI，它说的是您吗？</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#06080F;overflow:hidden;color:#EDE7DA;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#title{position:fixed;left:6vw;top:13vh;max-width:46vw;opacity:0;pointer-events:none;will-change:opacity,transform}
+#title small{display:block;font-size:12px;letter-spacing:.4em;color:#C9A45C;margin-bottom:18px}
+#title h1{font:700 clamp(28px,4.2vw,64px)/1.25 "Noto Serif SC","Songti SC",SimSun,serif;color:#EDE7DA;text-shadow:0 2px 4px #000,0 2px 22px #000,0 0 40px #000}
+#title .sub{margin-top:16px;font-size:clamp(14px,1.3vw,20px);letter-spacing:.08em;color:#E8CF98;text-shadow:0 1px 10px #000,0 0 18px #000}
+#title .hook{margin-top:10px;font-size:clamp(12px,1.05vw,16px);letter-spacing:.04em;color:#d6d0c4;text-shadow:0 1px 8px #000,0 0 14px #000}
+#card{position:fixed;width:230px;padding:14px 16px;border:1px solid rgba(201,164,92,.5);background:rgba(6,8,15,.78);backdrop-filter:blur(8px);opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
+#card.on{opacity:1;transform:none}
+#card b{display:block;font:600 17px "Noto Serif SC","Songti SC",serif;color:#E8CF98;margin-bottom:6px}
+#card span{font-size:13px;color:#b9b2a3;line-height:1.6}
+#pct{position:fixed;left:24px;top:20px;font-size:12px;letter-spacing:.3em;color:#C9A45C}
+#cam{position:fixed;right:20px;bottom:20px;width:200px;aspect-ratio:4/3;border:1px solid rgba(201,164,92,.28);overflow:hidden;opacity:0;transition:opacity .6s}
+#cam.on{opacity:1}
+#cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);filter:grayscale(1) contrast(.6) brightness(.55)}
+#cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#bar{position:fixed;left:0;right:0;bottom:28px;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none}
+#start{pointer-events:auto;height:44px;padding:0 30px;border-radius:22px;border:1px solid #C9A45C;background:rgba(201,164,92,.1);color:#E8CF98;font:500 15px "Noto Serif SC","Songti SC",serif;letter-spacing:.3em;cursor:pointer;box-shadow:0 0 24px rgba(201,164,92,.25)}
+#tip{font-size:13px;color:#c3cbd4;letter-spacing:.04em;text-align:center;padding:0 16px;text-shadow:0 1px 10px #000,0 0 4px #000;line-height:1.6}
+#rg{pointer-events:auto;width:min(320px,70vw);accent-color:#C9A45C}
+:focus-visible{outline:2px solid #4FD8E8;outline-offset:3px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="title"><small>斯麦乐敦 · SMILODON</small><h1>山河为卷，<br>星火燎原</h1><p class="sub">AI 时代的品牌可见度与内容传播</p><p class="hook">当消费者问 AI，它说的是您吗？</p></div>
+<div id="card"><b></b><span></span></div>
+<div id="pct">展开 0%</div>
+<div id="cam"><video id="v" playsinline muted></video><canvas id="ov"></canvas></div>
+<div id="bar">
+  <button id="start">请抬手</button>
+  <input id="rg" type="range" min="0" max="100" value="0" aria-label="卷轴展开程度">
+  <div id="tip">张开手掌，卷轴沿山河展开；握拳收起。展开后用食指指向光点。没有摄像头：滚轮 / 滑块 / 点击画面，鼠标悬停光点。</div>
+</div>
+
+<script type="module">
+const $$ = id => document.getElementById(id), $ = $$, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const cv = $('c'), g = cv.getContext('2d'), oc = document.createElement('canvas'), og = oc.getContext('2d');
+let W, H, DPR;
+function rs() { DPR = Math.min(devicePixelRatio || 1, 1.5); W = oc.width = cv.width = innerWidth * DPR; H = oc.height = cv.height = innerHeight * DPR; }
+addEventListener('resize', rs); rs();
+
+/* ---------- 两张关键帧：纯云海底图 → 展开图 ---------- */
+const IW = 2048, IH = 1152;
+const [A, B] = ['assets/bg-base.jpg', 'assets/bg-open.jpg'].map(s => { const i = new Image(); i.src = s; return i; });
+try { await Promise.all([A.decode(), B.decode()]); } catch (e) { $('tip').textContent = '图片加载失败，请把 index.html 和两张 jpg 放在同一文件夹，并通过 http 打开。'; }
+
+/* 光点热区（图片坐标）：对应展开图里的青色节点 */
+const NODES = [
+  { x: 665, y: 730, t: '01 GEO 内容传播', d: '先把问题和资料对上。' },
+  { x: 978, y: 785, t: '02 AI 可见度', d: '有没有被提到，说没说要准。' },
+  { x: 1198, y: 550, t: '03 内容制作生态', d: '同一份积累，对不同人说不同话。' },
+  { x: 1571, y: 483, t: '04 多渠道发布管理', d: '先审核，再安排发布。' }
+];
+
+/* ---------- 状态与输入 ---------- */
+let p = 0, target = 0, pv = 0, vel = 0, handAt = -1e9, parts = [], hov = -1, hovT = 0;
+const cur = { x: .5, y: .5 }, par = { x: 0, y: 0 };
+const handOn = () => performance.now() - handAt < 600;
+$('rg').oninput = e => { target = e.target.value / 100; };
+cv.onpointermove = e => { if (!handOn()) { cur.x = e.clientX / innerWidth; cur.y = e.clientY / innerHeight; } };
+cv.onclick = () => { if (!handOn() && hov < 0) target = target > .5 ? 0 : 1; };
+cv.addEventListener('wheel', e => { if (!handOn()) target = clamp(target + e.deltaY * .0012); }, { passive: true });
+addEventListener('keydown', e => { if (e.key === 'ArrowRight') target = clamp(target + .1); if (e.key === 'ArrowLeft') target = clamp(target - .1); if (e.key === ' ') { e.preventDefault(); target = target > .5 ? 0 : 1; } });
+
+/* ---------- 绘制 ---------- */
+function frame(now) {
+  const t = now / 1000;
+  const portrait = H > W * 1.15;   // 竖屏：横图 cover 会把左下的卷轴整块裁掉，需重新取景
+  const base = Math.max(W / IW, H / IH);
+  let s, ox, oy;
+  if (portrait) {
+    // 竖屏：只平移焦点，不缩放——卷轴在闭合/展开全程保持同一尺寸
+    s = base * 1.06;
+    // 竖屏：背景/卷轴与展开图是同一场景，焦点基本固定即可，避免卷轴被推出画面
+    const fx = 430 + 70 * p, fy = 820 - 40 * p;
+    ox = W * .5 - fx * s - par.x * 18 * DPR;
+    oy = H * .60 - fy * s - par.y * 12 * DPR;
+  } else {
+    // 横屏：镜头恒定，卷轴不会在展开过程中"缩水"
+    s = base * 1.1;
+    ox = (W - IW * s) / 2 - par.x * 36 * DPR;
+    oy = (H - IH * s) / 2 - par.y * 20 * DPR;
+  }
+  g.globalCompositeOperation = 'source-over';
+  g.drawImage(A, ox, oy, IW * s, IH * s);
+  // 擦除起点锚定在展开图左下木轴处（原图≈300,830），卷轴与卷面从这里生长出来
+  const S = [ox + .15 * IW * s, oy + .72 * IH * s], E = [ox + .93 * IW * s, oy + .15 * IH * s];
+  const closing = vel < -.015 && p > .0005 && p < .999;
+  const soft = closing ? .27 : .22, a = p * (1 + soft) - soft;
+  if (p > .0005) {   // 展开图沿左下→右上被"擦"出来
+    og.globalCompositeOperation = 'source-over'; og.clearRect(0, 0, W, H);
+    // 收卷尾段整体渐隐，避免最后一小片卷轴「卡住」后瞬间跳没
+    og.globalAlpha = clamp(p / .07); og.drawImage(B, ox, oy, IW * s, IH * s); og.globalAlpha = 1;
+    // A 是纯云海底图，B 是同一场景的展开图；两图山峦重合，擦除边界只在卷轴/卷面处可见。
+    // 无需遮罩——保留真实纹理与木轴，收起时干净回到云海。
+    og.globalCompositeOperation = 'destination-in';
+    const gr = og.createLinearGradient(S[0], S[1], E[0], E[1]);
+    gr.addColorStop(clamp(a), 'rgba(0,0,0,1)'); gr.addColorStop(clamp(a + soft), 'rgba(0,0,0,0)');
+    og.fillStyle = gr; og.fillRect(0, 0, W, H); g.drawImage(oc, 0, 0);
+  }
+  // 展开前沿的金尘
+  const tf = clamp(a + soft * .4), F = [S[0] + (E[0] - S[0]) * tf, S[1] + (E[1] - S[1]) * tf];
+  const dx = E[0] - S[0], dy = E[1] - S[1], dl = Math.hypot(dx, dy), nx = -dy / dl, ny = dx / dl;
+  // 收卷金光：木轴处的暖光 + 擦除前沿的柔光，都随 p→0 自然熄灭，不留在云海里
+  const rollK = vel < -.02 ? clamp(-vel / 1.2) * clamp(p * 2.5 + .15) : 0;
+  const AX = ox + 430 * s, AY = oy + 820 * s;
+  if (rollK > .002) {
+    const cx = AX, cy = AY, r = 300 * s;
+    const rg = g.createRadialGradient(cx, cy, 0, cx, cy, r);
+    rg.addColorStop(0, `rgba(232,190,110,${.38 * rollK})`);
+    rg.addColorStop(.45, `rgba(232,190,110,${.12 * rollK})`);
+    rg.addColorStop(1, 'rgba(232,190,110,0)');
+    g.globalCompositeOperation = 'lighter'; g.fillStyle = rg; g.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+    const fr = Math.min(W, H) * .34;
+    const fg = g.createRadialGradient(F[0], F[1], 0, F[0], F[1], fr);
+    fg.addColorStop(0, `rgba(255,214,140,${.30 * rollK})`);
+    fg.addColorStop(1, 'rgba(255,214,140,0)');
+    g.fillStyle = fg; g.fillRect(F[0] - fr, F[1] - fr, 2 * fr, 2 * fr);
+  }
+  // 展开撒金尘；收卷只在木轴处冒短命火星——沿移动前沿撒会连成一条明显的斜线
+  if (vel > .04 && p > .01 && p < .99) for (let i = 0; i < 7; i++) { const o = (Math.random() - .5) * H * .75; parts.push({ x: F[0] + nx * o, y: F[1] + ny * o, vx: (Math.random() - .3) * 40, vy: -20 - Math.random() * 60, life: 1.4 + Math.random(), kind: 'open' }); }
+  if (vel < -.04 && p > .02 && p < .99) for (let i = 0; i < 2; i++) { parts.push({ x: AX + (Math.random() - .5) * 90 * s, y: AY + (Math.random() - .5) * 70 * s, vx: (Math.random() - .5) * 28, vy: -18 - Math.random() * 30, life: .35 + Math.random() * .25, kind: 'roll' }); }
+  if (Math.random() < .2) parts.push({ x: Math.random() * W, y: H * (.5 + Math.random() * .5), vx: 0, vy: -14 - Math.random() * 16, life: 3 });
+  g.globalCompositeOperation = 'lighter';
+  parts.forEach(q => { const rol = q.kind === 'roll', a = (rol ? clamp(q.life / .6) * .8 : clamp(q.life / 1.4) * .75); g.fillStyle = `rgba(${rol ? '255,214,140' : '240,205,130'},${a})`; g.beginPath(); g.arc(q.x, q.y, (rol ? 1.9 : 1.5) * DPR, 0, 7); g.fill(); });
+  g.globalCompositeOperation = 'source-over';
+  // 暗角
+  const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.55)');
+  g.fillStyle = vg; g.fillRect(0, 0, W, H);
+
+  // 展开后：四个光点可交互
+  const k = clamp((p - .9) / .1), cx = cur.x * W, cy = cur.y * H; let h = -1;
+  if (k > 0) NODES.forEach((n, i) => {
+    const x = ox + n.x * s, y = oy + n.y * s, d = Math.hypot(cx - x, cy - y), on = d < 52 * DPR; if (on) h = i;
+    const r = (14 + 3 * Math.sin(t * 3 + i)) * DPR * (on ? 1.5 : 1);
+    g.strokeStyle = `rgba(79,216,232,${k * (on ? 1 : .6)})`; g.lineWidth = 1.5 * DPR; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke();
+    if (on) { g.strokeStyle = `rgba(232,207,152,${k})`; g.beginPath(); g.arc(x, y, r * 1.7, 0, 7); g.stroke(); }
+  });
+  if (h !== hov) { hov = h; const c = $('card'); if (h >= 0) { const n = NODES[h]; c.querySelector('b').textContent = n.t; c.querySelector('span').textContent = n.d; c.style.left = Math.min(innerWidth - 250, (ox + n.x * s) / DPR + 28) + 'px'; c.style.top = ((oy + n.y * s) / DPR - 76) + 'px'; } c.classList.toggle('on', h >= 0); }
+  if (handOn()) { g.strokeStyle = '#E8CF98'; g.lineWidth = 2 * DPR; g.beginPath(); g.arc(cx, cy, 9 * DPR, 0, 7); g.stroke(); g.fillStyle = '#E8CF98'; g.beginPath(); g.arc(cx, cy, 2.5 * DPR, 0, 7); g.fill(); }
+}
+
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(.05, (now - last) / 1000) || .016; last = now;
+  // 收卷稍慢一点，让木轴金光和卷面收束的过程看得清；尾段再线性收尽，避免指数渐近造成「停顿」
+  p += (target - p) * Math.min(1, dt * (target < p ? 3.2 : 4));
+  if (target < p && p < .08) p = Math.max(target, p - dt * .5);
+  vel = (p - pv) / dt; pv = p;
+  par.x += ((cur.x - .5) * 2 - par.x) * Math.min(1, dt * 3); par.y += ((cur.y - .5) * 2 - par.y) * Math.min(1, dt * 3);
+  // 展开金尘在收起时快速退场；收卷火星只留在木轴附近且短命；环境浮尘保持原速
+  parts.forEach(q => { q.x += q.vx * dt; q.y += q.vy * dt; q.life -= dt * (q.kind === 'open' && vel < -.02 ? 10 : q.kind === 'roll' && p < .02 ? 6 : 1); }); parts = parts.filter(q => q.life > 0);
+  frame(now);
+  const tt = $('title'), f = clamp((p - .8) / .2); tt.style.opacity = f; tt.style.transform = `translateY(${(1 - f) * 16}px)`;
+  $('pct').textContent = '展开 ' + Math.round(p * 100) + '%';
+  $('rg').value = Math.round(p * 100);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ---------- 摄像头手势：张开度 → 展开程度；食指指尖 → 光标 ---------- */
+const D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+$('start').onclick = async () => {
+  const btn = $('start'), v = $('v'), ov = $('ov'), o = ov.getContext('2d');
+  btn.textContent = '加载中…'; btn.disabled = true;
+  try {
+    v.srcObject = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' }, audio: false });
+    await v.play(); ov.width = v.videoWidth; ov.height = v.videoHeight;
+    /* 全部本地化：不依赖任何 CDN / googleapis，国内可稳定加载 */
+    const { HandLandmarker, FilesetResolver } = await import('./assets/vision_bundle.mjs');
+    const fileset = await FilesetResolver.forVisionTasks('./assets/wasm');
+    let hl;
+    try {
+      hl = await HandLandmarker.createFromOptions(fileset, {
+        baseOptions: { modelAssetPath: './assets/hand_landmarker.task', delegate: 'GPU' },
+        runningMode: 'VIDEO', numHands: 1
+      });
+    } catch (e) {
+      /* GPU delegate 在部分设备/无头环境不可用，回退 CPU */
+      hl = await HandLandmarker.createFromOptions(fileset, {
+        baseOptions: { modelAssetPath: './assets/hand_landmarker.task', delegate: 'CPU' },
+        runningMode: 'VIDEO', numHands: 1
+      });
+    }
+    btn.remove(); $('cam').classList.add('on');
+    let lt = -1;
+    const tick = () => {
+      if (v.currentTime !== lt) {
+        lt = v.currentTime;
+        const l = hl.detectForVideo(v, performance.now()).landmarks[0];
+        o.clearRect(0, 0, ov.width, ov.height);
+        if (l) {
+          handAt = performance.now();
+          const open = [4, 8, 12, 16, 20].reduce((s, k) => s + D(l[k], l[0]), 0) / 5 / D(l[0], l[9]);
+          target = clamp((open - .9) / 1.1);
+          cur.x = clamp((1 - l[8].x - .5) * 1.3 + .5); cur.y = clamp((l[8].y - .5) * 1.3 + .5);
+          o.strokeStyle = 'rgba(201,164,92,.8)'; o.lineWidth = 1.2;
+          HandLandmarker.HAND_CONNECTIONS.forEach(({ start, end }) => { o.beginPath(); o.moveTo(l[start].x * ov.width, l[start].y * ov.height); o.lineTo(l[end].x * ov.width, l[end].y * ov.height); o.stroke(); });
+          l.forEach((q, k) => { const tip = [4, 8, 12, 16, 20].includes(k); o.fillStyle = tip ? '#4FD8E8' : '#E8CF98'; o.beginPath(); o.arc(q.x * ov.width, q.y * ov.height, tip ? 3.5 : 2, 0, 7); o.fill(); });
+        }
+      }
+      requestAnimationFrame(tick);
+    };
+    tick();
+  } catch (e) {
+    btn.textContent = '重试'; btn.disabled = false;
+    $('tip').textContent = '摄像头或模型加载失败：' + (e.message || e) + '。请在 https 或 localhost 下打开并允许摄像头；也可以用滚轮、滑块和鼠标体验。';
+  }
+};
+</script>
+</body>
+</html>
