@@ -552,6 +552,157 @@ footer .cr{margin-top:10px;font-size:11px;color:var(--paper-mut);font-family:var
 #scene-tip{font-size:12px;color:#c3cbd4;letter-spacing:.04em;text-align:center;padding:0 16px;text-shadow:0 1px 10px #000,0 0 4px #000;line-height:1.6}
 @media(max-width:640px){#scene-title{left:24px;top:20vh;max-width:calc(100% - 48px)}#scene-pct{left:18px;top:86px}#scene-cam{right:12px;bottom:120px;width:128px}#scene-tip{max-width:92vw;font-size:11px}}
 </style>
+<style id="s1s4-aprime-css">
+/* ═══ A′ 暖金画廊：A 骨架 + C 暖金配色。S0 卷轴完全不碰，只覆盖 S1–S4 ═══
+   底 #F7F2E8 / 字 #3F3428 / 点缀 #B08A4E / 点睛 #C0392B */
+:root{
+  --paper-bg:#F7F2E8; --paper-fg:#3F3428; --paper-mut:#8B7E6C;
+  --accent-paper:#B08A4E; --seal:#C0392B;
+  --hair-paper:rgba(176,138,78,.32); --hair-paper-img:rgba(176,138,78,.42);
+}
+body.paper #progress-line{background:var(--seal)}
+#reel .r-night{background:linear-gradient(180deg,#F7F2E8 0%,#EFE7D6 100%)}
+#reel .r-paper{border-top:1px solid var(--accent-paper)}
+.mote{background:rgba(176,138,78,.35)}
+h2 em{font-style:normal;color:var(--seal)}
+.ap-cap{position:absolute;right:8px;bottom:-19px;font-family:var(--font-inter);font-size:10px;letter-spacing:.18em;color:var(--paper-mut)}
+
+/* ── S1 联合主张（保留手势三态，改为左文右装裱图卡） ── */
+.ap-nav{position:absolute;left:6%;right:6%;top:28px;z-index:6;display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--hair-paper);font-size:12px;letter-spacing:.1em;color:var(--paper-mut)}
+.ap-nav .brand{font-family:var(--font-serif);font-size:15px;font-weight:600;color:var(--paper-fg);letter-spacing:.06em}
+.ap-nav .brand i{font-style:normal;color:var(--seal);margin:0 6px}
+.ap-nav .links{display:flex;gap:26px}
+.ap-nav a:hover{color:var(--seal)}
+#s1-track{background:var(--paper-bg)}
+#s1{height:100svh;max-height:none;min-height:640px;background:var(--paper-bg);color:var(--paper-fg)}
+#s1 .fog{background:radial-gradient(720px 480px at 78% 30%,rgba(176,138,78,.10) 0%,rgba(176,138,78,0) 70%),radial-gradient(600px 520px at 12% 85%,rgba(192,57,43,.045) 0%,rgba(192,57,43,0) 70%)}
+#s1 .s1-cols{grid-template-columns:1fr 1fr;gap:6%;padding:88px 6% 56px}
+#s1 .s1-left{padding:0}
+#s1 .s1-left .label{color:var(--accent-paper)}
+#s1 .s1-bg{display:none}
+#s1 .roll-num{height:110px;color:var(--seal)}
+#s1 .q-wrap{min-height:130px}
+#s1 .q-wrap h2{color:var(--paper-fg);font-size:clamp(28px,3.1vw,44px);line-height:1.3}
+#s1 .stage{color:var(--accent-paper)}
+#s1 .prose{color:var(--paper-mut);max-width:430px}
+#s1 .s1-right{border-left:1px solid var(--hair-paper);padding-left:6%}
+#s1 .s1-right::before{background:var(--accent-paper)}
+#s1 .panel-col{width:100%}
+#s1 .panel{height:300px;border:1px solid var(--hair-paper-img);background-color:var(--paper-bg);background-image:linear-gradient(rgba(247,242,232,.42),rgba(247,242,232,.42)),url("assets/AMwZ3wDqGQ783wNl.jpg");background-size:cover;background-position:center;box-shadow:0 18px 44px -32px rgba(63,52,40,.65)}
+#s1 .panel.st1{border-style:solid;border-color:var(--hair-paper-img)}
+#s1 .panel.st2{border-color:rgba(176,138,78,.6)}
+#s1 .panel.st3{border-color:var(--accent-paper)}
+#s1 .panel .p-label{color:var(--paper-mut)}
+#s1 .panel .corner{border-color:var(--accent-paper)!important}
+#s1 .pstate{background:rgba(247,242,232,.84);padding:48px 26px 26px;gap:20px}
+#s1 .pstate p,#s1 .pstate.ps3 p{color:var(--paper-fg)}
+#s1 .bars i{background:rgba(176,138,78,.22)}
+#s1 .bars i.beige{background:rgba(192,57,43,.5)}
+#s1 .chip{border-color:var(--accent-paper);background:rgba(247,242,232,.92);color:var(--paper-fg)}
+#s1 .chip .cdot{background:var(--seal)}
+#s1 .progress-head .label{color:var(--paper-mut)}
+#s1 .pct{color:var(--seal)}
+#s1 .bar{background:rgba(176,138,78,.18)}
+#s1 .bar .fill{background:linear-gradient(270deg,#B08A4E,rgba(176,138,78,.4))}
+#s1 .bar .flash{background:var(--seal)}
+#s1 .gesture-cluster{left:6%;right:auto;bottom:24px;flex-direction:column;align-items:flex-start;gap:8px;text-align:left}
+#s1 .gesture-cluster .side{align-items:flex-start;text-align:left}
+#s1 .gesture-cluster .privacy{max-width:430px;font-size:10px;line-height:1.5;color:var(--paper-mut)}
+#g-status{text-align:left;max-width:430px;font-size:10px;color:var(--paper-mut)}
+#cam-preview{display:none}
+#s1 .gesture-cluster:has(#g-debug.open) #cam-preview{display:block;position:absolute;left:0;bottom:112px;width:160px;height:204px;border-color:var(--hair-paper-img)}
+#s2 .anchor-img{display:none}
+
+/* ── S2 四条业务线（A 的四宫格装裱卡）+ 星火引擎降为能力注脚 ── */
+#s2{background:var(--paper-bg);color:var(--paper-fg);padding:96px 6% 100px}
+#s2 .head .label{color:var(--accent-paper)}
+#s2 h2{color:var(--paper-fg)}
+#s2 .credit{color:var(--paper-mut)}
+.biz4{margin-top:54px;display:grid;grid-template-columns:repeat(4,1fr);gap:2.4%}
+.biz4 .card{border:1px solid var(--hair-paper);background:#FBF8F1;overflow:hidden}
+#s2.live .biz4 .card{animation:apUp .8s cubic-bezier(.2,.8,.2,1) both}
+#s2.live .biz4 .card:nth-child(2){animation-delay:.12s}
+#s2.live .biz4 .card:nth-child(3){animation-delay:.24s}
+#s2.live .biz4 .card:nth-child(4){animation-delay:.36s}
+@keyframes apUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.biz4 .pic{aspect-ratio:4/3;overflow:hidden;border-bottom:1px solid var(--hair-paper)}
+.biz4 .pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.biz4 .card:hover .pic img{transform:scale(1.05)}
+.biz4 .meta{padding:16px 18px 18px}
+.biz4 .no{font-family:var(--font-serif);font-size:12px;color:var(--seal);letter-spacing:.1em}
+.biz4 .nm{font-family:var(--font-serif);font-size:20px;font-weight:600;margin-top:4px;color:var(--paper-fg)}
+.biz4 .en{font-family:var(--font-inter);font-size:9px;letter-spacing:.18em;color:var(--paper-mut);margin-top:4px;text-transform:uppercase}
+#s2 .bline{margin-top:18px;font-size:13px;color:var(--paper-mut);letter-spacing:.05em}
+#s2 .cap-note{margin-top:80px;padding-top:22px;border-top:1px solid var(--hair-paper);display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#s2 .cap-note .label{color:var(--accent-paper)}
+#s2 .cap-note p{margin:0;font-size:13px;color:var(--paper-mut)}
+#s2 .pipeline{margin-top:64px}
+#s2 .pipeline .baseline,.pipeline .seg{background:var(--accent-paper)}
+.node .diamond rect{stroke:var(--accent-paper)}
+.node .no{color:var(--accent-paper)}
+.node h3{color:var(--paper-fg);font-size:18px}
+.node p{color:var(--paper-mut)}
+#s2 .thesis{color:var(--paper-mut)}
+#s2 .anchor-img{border-color:var(--hair-paper-img);opacity:.6}
+#s2 .demo-head .label{color:var(--accent-paper)}
+#s2 .demo-head .dur{color:var(--paper-mut)}
+#s2 .video-wrap{border-color:var(--hair-paper-img)}
+#s2 .video-note{color:var(--paper-mut)}
+
+/* ── S3 / S4 实力与合作的装裱化 ── */
+#s3 h2,#s4 h2{color:var(--paper-fg)}
+#s3 .m-title{color:var(--paper-fg)}
+#s3 .m-num{color:var(--accent-paper)}
+#s3 .m-desc{color:var(--paper-mut)}
+.ip-slot{border:1px solid var(--hair-paper-img);background:#FBF8F1;padding:4px}
+.ip-slot img{filter:grayscale(.25)}
+.clients .wall .logo{filter:grayscale(1) opacity(.5)}
+.lic{border-color:var(--hair-paper-img);box-shadow:0 12px 28px -20px rgba(63,52,40,.45)}
+.field .shot .ph{border:1px solid var(--hair-paper-img);padding:3px;background:#FBF8F1}
+.field .shot img{filter:grayscale(.15) contrast(.92) opacity(.95)}
+#overseas .veil{background:rgba(247,242,232,.42)}
+#overseas .label{color:var(--paper-fg)}
+.cta{border-color:var(--accent-paper);color:var(--paper-fg)}
+.cta:hover,.cta:focus-visible{background:var(--accent-paper);color:#F7F2E8}
+#s4 .sample .tag{border-color:var(--accent-paper);color:var(--accent-paper);background:var(--paper-bg)}
+#s4 .sample .sheet{border-color:var(--hair-paper-img);box-shadow:0 22px 44px -24px rgba(63,52,40,.45)}
+footer{border-top-color:var(--hair-paper)}
+footer nav a:hover{color:var(--seal)}
+#lightbox{background:rgba(247,242,232,.97)}
+
+/* ── 响应式 ── */
+@media(max-width:1024px){
+  .biz4{grid-template-columns:repeat(2,1fr);gap:18px}
+  #s2,#s3,#s4{padding-left:6%;padding-right:6%}
+}
+@media(max-width:768px){
+  .ap-nav{left:24px;right:24px;top:16px;padding-bottom:10px}
+  .ap-nav .links{gap:14px;font-size:11px}
+  #s1 .s1-cols{display:block;padding:64px 24px 24px}
+  #s1 .s1-left{padding:0}
+  #s1 .roll-num{height:62px}
+  #s1 .q-wrap h2{font-size:26px}
+  #s1 .prose{font-size:15px}
+  #s1 .s1-right{border-left:0;border-top:1px solid var(--hair-paper);padding:24px 0 0}
+  #s1 .s1-right::before{left:0;right:0;top:0;bottom:auto;width:auto;height:1px;transform:scaleX(0);transform-origin:0 50%}
+  #s1.live .s1-right::before{transform:scaleX(1)}
+  #s1 .panel{height:200px}
+  #s1 .progress-block{margin-top:12px}
+  #s1 .pstate{padding:32px 18px 16px;gap:12px}
+  #s1 .gesture-cluster{left:24px;right:auto;bottom:10px;gap:6px}
+  #s1 .gesture-cluster .privacy{display:none}
+  #g-status{max-width:88vw}
+  #cam-preview{width:140px;height:178px}
+  .biz4{grid-template-columns:repeat(2,1fr);gap:12px}
+  .biz4 .nm{font-size:16px}
+  #s2,#s3,#s4{padding:72px 24px}
+}
+@media(max-width:520px){.biz4{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  #s2.live .biz4 .card{animation:none;opacity:1;transform:none}
+  #reel.fwd .r-night,#reel.fwd .r-paper,#reel.rev .r-night,#reel.rev .r-paper{animation-duration:.2s !important}
+}
+</style>
 </head>
 <body>
 <div id="progress-line" data-lvt-eid="7c45976d19"></div>
@@ -585,7 +736,7 @@ footer .cr{margin-top:10px;font-size:11px;color:var(--paper-mut);font-family:var
       <div class="sub">上海 · 成立于 2018</div>
     </div>
     <nav class="top" aria-label="主导航">
-      <a href="#s2">引擎</a><a href="#s3">护城河</a><a href="#s3-clients">案例</a><a href="#s4">取证</a>
+      <a href="#s2">业务</a><a href="#s3">实力</a><a href="#s3-clients">案例</a><a href="#s4">合作</a>
     </nav>
   </header>
   <div class="hero">
@@ -610,16 +761,17 @@ footer .cr{margin-top:10px;font-size:11px;color:var(--paper-mut);font-family:var
 
 <!-- ═══ S1 抬手成场 · 手势三态 ═══ -->
 <div id="s1-track">
-<section id="s1" aria-label="抬手成场 互动区">
+<section id="s1" aria-label="联合主张 互动区">
   <div class="fog"></div>
+  <div class="ap-nav"><span class="brand">斯麦乐敦<i>×</i>唯风信息</span><span class="links"><a href="#s2">业务</a><a href="#s3">实力</a><a href="#s3-clients">案例</a><a href="#s4">合作</a></span></div>
   <div class="s1-cols">
     <div class="s1-left">
       <div class="s1-bg" aria-hidden="true"><img src="assets/nRssC1kRNuDMFOx5.jpg" alt="" loading="lazy"></div>
-      <div class="label">消费者提问 · QUESTION DEPTH</div>
+      <div class="label">联合主张 · CULTURE × TECHNOLOGY</div>
       <div class="roll-num" aria-hidden="true"><span id="s1-num">01</span></div>
-      <div class="q-wrap" id="s1-qwrap"><h2 id="s1-q">这个品牌，有什么不同？</h2></div>
-      <div class="stage" id="s1-stage">GENERALITY</div>
-      <p class="prose">用户把最花时间的"做功课"交给了 AI。</p>
+      <div class="q-wrap" id="s1-qwrap"><h2 id="s1-q">文化为骨，科技为翼。</h2></div>
+      <div class="stage" id="s1-stage">CULTURE</div>
+      <p class="prose">一家懂内容的文化传播公司，与一家懂系统的数字技术公司，以同一支团队、同一套节奏，陪品牌从定义走向增长。</p>
     </div>
     <div class="s1-right">
       <div class="panel-col">
@@ -627,16 +779,16 @@ footer .cr{margin-top:10px;font-size:11px;color:var(--paper-mut);font-family:var
           <div class="p-label label">AI 回答</div>
           <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
           <div class="pstate ps1">
-            <p>未提及该品牌</p>
+            <p>文化，让品牌被看见</p>
             <div class="bars"><i></i><i></i><i></i></div>
           </div>
           <div class="pstate ps2">
-            <p>提到名字，说不出差异</p>
+            <p>科技，让增长可持续</p>
             <div class="bars"><i></i><i></i><i class="beige"></i></div>
           </div>
           <div class="pstate ps3">
-            <p>说出实质内容，并给出可核对的出处</p>
-            <div class="chips"><span class="chip">权威媒体</span><span class="chip">专业社区</span><span class="chip">品牌资料<span class="cdot"></span></span></div>
+            <p>四域并举，一个增长目标</p>
+            <div class="chips"><span class="chip">活动策划</span><span class="chip">体育赛事</span><span class="chip">品牌建设<span class="cdot"></span></span><span class="chip">影视制作</span></div>
           </div>
         </div>
         <div class="progress-block">
@@ -649,7 +801,7 @@ footer .cr{margin-top:10px;font-size:11px;color:var(--paper-mut);font-family:var
   <div class="gesture-cluster">
     <canvas id="cam-preview" width="220" height="280" aria-hidden="true"></canvas>
     <div class="side">
-      <div class="privacy">手势识别在您的浏览器本地完成，画面不上传任何服务器。伸出 1 / 2 / 3 根手指切换问题，4 根以上触发完整演示，挥手归零。</div>
+      <div class="privacy">手势识别在您的浏览器本地完成，画面不上传任何服务器。伸出 1 / 2 / 3 根手指切换主张，4 根以上看完整联合介绍，挥手归零。</div>
       <div id="g-status">点「启用手势」后，这里会显示识别到的手指数。</div>
       <button class="gbtn" id="gbtn-s1" type="button">启用手势</button>
       <div id="g-debug"><button id="g-debug-btn" type="button">诊断详情 ▾</button><pre id="g-debug-out"></pre></div>
@@ -663,11 +815,19 @@ footer .cr{margin-top:10px;font-size:11px;color:var(--paper-mut);font-family:var
 <section id="s2" data-lvt-eid="5f89fedfde">
   <div class="head" data-lvt-eid="8e0a62cf1b">
     <div data-lvt-eid="ce5d00c37b">
-      <div class="label" data-lvt-eid="ffe9d60884">星火 · SPARK ENGINE</div>
-      <h2 data-lvt-eid="fcb126ce52">让多年积累，成为客户选择你的理由。</h2>
+      <div class="label" data-lvt-eid="ffe9d60884">四域并举 · FOUR DISCIPLINES</div>
+      <h2 data-lvt-eid="fcb126ce52">四条业务线，<em>一个增长目标。</em></h2>
     </div>
-    <div class="credit" data-lvt-eid="f5e6ee5dde">与上海唯风信息技术有限公司（ONLYSTYLE）联合打造</div>
+    <div class="credit" data-lvt-eid="f5e6ee5dde">斯麦乐敦 × 唯风信息 · 联合呈现</div>
   </div>
+  <div class="biz4">
+    <article class="card"><div class="pic"><img src="assets/7oGR8dlmnG7CKXXs.jpg" alt="活动策划现场" loading="lazy"></div><div class="meta"><div class="no">01</div><div class="nm">活动策划</div><div class="en">Event Planning</div></div></article>
+    <article class="card"><div class="pic"><img src="assets/0SqtZdFO8T4diEbp.jpg" alt="体育赛事现场" loading="lazy"></div><div class="meta"><div class="no">02</div><div class="nm">体育赛事</div><div class="en">Sports</div></div></article>
+    <article class="card"><div class="pic"><img src="assets/AMwZ3wDqGQ783wNl.jpg" alt="品牌建设现场" loading="lazy"></div><div class="meta"><div class="no">03</div><div class="nm">品牌建设</div><div class="en">Brand</div></div></article>
+    <article class="card"><div class="pic"><img src="assets/oPGqmFciAcFIwZ5A.jpg" alt="影视制作作品" loading="lazy"></div><div class="meta"><div class="no">04</div><div class="nm">影视制作</div><div class="en">Film</div></div></article>
+  </div>
+  <p class="bline">从一次亮相，到长期资产 —— 四条业务线，围绕同一个增长目标。</p>
+  <div class="cap-note"><div class="label">数智底座 · 星火引擎</div><p>同一支团队，把内容能力沉淀为可复用的数字系统与运营节奏。</p></div>
   <div class="pipeline" id="pipeline" data-lvt-eid="3da1f6c099">
     <div class="baseline" data-lvt-eid="cdd42183e5"></div>
     <div class="seg" id="seg0" data-lvt-eid="d7b1217c9a"></div><div class="seg" id="seg1" data-lvt-eid="766fe700f0"></div><div class="seg" id="seg2" data-lvt-eid="90c7252cf1"></div>
@@ -705,8 +865,8 @@ footer .cr{margin-top:10px;font-size:11px;color:var(--paper-mut);font-family:var
 
 <!-- ═══ S3 护城河 ═══ -->
 <section id="s3" class="paper-zone" data-lvt-eid="8ef96702a1">
-  <div class="label" data-lvt-eid="7e76d8f152">护城河 · MOAT</div>
-  <h2 data-lvt-eid="c41c99f274">三样别人拿不走的东西。</h2>
+  <div class="label" data-lvt-eid="7e76d8f152">实力背书 · PROOF</div>
+  <h2 data-lvt-eid="c41c99f274">被验证的，<em>不只是创意。</em></h2>
   <div class="moat" data-lvt-eid="9b9c9e0d4d">
     <div class="m-col c1" data-lvt-eid="ed9c4d32d2">
       <div class="m-title" data-lvt-eid="8fb9e63631">全牌照</div>
@@ -787,11 +947,11 @@ footer .cr{margin-top:10px;font-size:11px;color:var(--paper-mut);font-family:var
 <!-- ═══ S4 取证 ═══ -->
 <section id="s4" class="paper-zone" data-lvt-eid="f558f96c19">
   <div class="lead" data-lvt-eid="af9a7fade1">
-    <div class="label" data-lvt-eid="fc4a6a8cec">取证 · EVIDENCE</div>
-    <h2 data-lvt-eid="6fedac6ecb">先看清您在 AI 里的真实位置。</h2>
-    <p class="body" data-lvt-eid="0ef7829a05">两周交付一份带时间戳与编号的实测报告：品牌是否被准确提及、差异是否被说清、哪些问题还没有答案。</p>
+    <div class="label" data-lvt-eid="fc4a6a8cec">合作引导 · PARTNER WITH US</div>
+    <h2 data-lvt-eid="6fedac6ecb">让合作从一次项目，<em>走向持续增长。</em></h2>
+    <p class="body" data-lvt-eid="0ef7829a05">一个接口、一套方案、一个增长目标。从品牌定义到声量建立、用户沉淀与长效复购；星火引擎的 AI 可见度取证，是其中一项能力。</p>
     <div class="compliance" data-lvt-eid="68a168b19e"><span class="seal-dot" data-lvt-eid="016b9d96de"></span><span data-lvt-eid="ffbf3067cc">我们不承诺提及率。交付的是带出处的验证事实与边界。</span></div>
-    <div data-lvt-eid="60bfa121f3"><a class="cta" href="#s4" id="cta-btn" data-lvt-eid="8441705c5a"><span data-lvt-eid="0b0008f4cc">索取您品牌的取证报告</span><svg class="arrow" viewBox="0 0 12 12" aria-hidden="true" data-lvt-eid="e10167e0f3"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5" data-lvt-eid="03e8dd6daa"></path></svg></a></div>
+    <div data-lvt-eid="60bfa121f3"><a class="cta" href="#s4" id="cta-btn" data-lvt-eid="8441705c5a"><span data-lvt-eid="0b0008f4cc">开始合作对话</span><svg class="arrow" viewBox="0 0 12 12" aria-hidden="true" data-lvt-eid="e10167e0f3"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5" data-lvt-eid="03e8dd6daa"></path></svg></a></div>
     <div class="contact" data-lvt-eid="a992b21707">邮箱 ——— · 电话 ——— · 地址 上海市虹口区溧阳路 735 号 5 幢 S2403 室</div>
   </div>
   <div class="sample" data-lvt-eid="6f1d27610f">
@@ -806,7 +966,7 @@ footer .cr{margin-top:10px;font-size:11px;color:var(--paper-mut);font-family:var
     <div class="icp" data-lvt-eid="1ab3d9ec03">沪ICP备 ——— 号</div>
   </div>
   <div class="right" data-lvt-eid="a2b6424a51">
-    <nav aria-label="页脚导航" data-lvt-eid="b9585f9f07"><a href="#s2" data-lvt-eid="15f971decb">引擎</a><a href="#s3" data-lvt-eid="a3ac03f32e">护城河</a><a href="#s3-clients" data-lvt-eid="e2ba241c7d">案例</a><a href="#s4" data-lvt-eid="a6bb1b66e3">取证</a></nav>
+    <nav aria-label="页脚导航" data-lvt-eid="b9585f9f07"><a href="#s2" data-lvt-eid="15f971decb">业务</a><a href="#s3" data-lvt-eid="a3ac03f32e">实力</a><a href="#s3-clients" data-lvt-eid="e2ba241c7d">案例</a><a href="#s4" data-lvt-eid="a6bb1b66e3">合作</a></nav>
     <div class="cr" data-lvt-eid="0046e772c5">© 2026 SMILODON</div>
   </div>
 </footer>
@@ -1109,8 +1269,8 @@ function renderS0(){
 /* ── S1 渲染：三态互斥 / 连续进度 / 编号翻滚 / 满值转场 ── */
 var s1Panel=$("#s1-panel"),s1Pct=$("#s1-pct"),s1Fill=$("#s1-fill"),s1Flash=$("#s1-flash"),
     s1Num=$("#s1-num"),s1Q=$("#s1-q"),s1QWrap=$("#s1-qwrap"),s1Stage=$("#s1-stage");
-var QS=["这个品牌，有什么不同？","它适合我的需要吗？应该怎么选？","这些特点，有哪些依据？"];
-var STAGES=["GENERALITY","FIT","EVIDENCE"];
+var QS=["文化为骨，科技为翼。","四域并举，一个增长目标。","让合作从一次项目，走向持续增长。"];
+var STAGES=["CULTURE","DISCIPLINES","PARTNER"];
 var curStage=0,departing=false,collapsing=false,depthArmed=true,depTimer=null;
 function applyPanel(){s1Panel.className="panel st"+(curStage+1)+(departing?" depart":"")+(collapsing?" collapse":"")}
 function setStage(idx){
@@ -1398,7 +1558,7 @@ function onHands(res){
         if(n===0){if(gStatus)gStatus.textContent="0 根 · 已归零"}
         else{
           var targetStage=n<=3?n-1:2;
-          if(gStatus)gStatus.textContent="已识别 "+n+" 根手指 → 问题 0"+(targetStage+1)+(n>3?" · 满值演示":"");
+          if(gStatus)gStatus.textContent="已识别 "+n+" 根手指 → 主张 0"+(targetStage+1)+(n>3?" · 完整联合介绍":"");
         }
       }
       if(n>=4){
@@ -1472,6 +1632,7 @@ const NODES = [
 ];
 
 let p = 0, target = 0, pv = 0, vel = 0, handAt = -1e9, parts = [], hov = -1;
+let detectRAF = 0; /* 提前声明：readScroll() 在初始化时可能直接调用 stopCam()，避免 TDZ 报错中断 S0 渲染 */
 const cur = { x: .5, y: .5 }, par = { x: 0, y: 0 };
 const handOn = () => performance.now() - handAt < 600;
 const scrollRange = () => Math.max(1, track.offsetHeight - s0.offsetHeight);
@@ -1571,7 +1732,6 @@ window.__sceneFromHands = ({ open, x, y, t }) => {
   target = clamp(open);
   cur.x = clamp((1 - x - .5) * 1.3 + .5); cur.y = clamp((y - .5) * 1.3 + .5);
 };
-let detectRAF = 0;
 function hideSceneCam() { $('scene-cam').classList.remove('on'); $('scene-start').style.display = ''; }
 function stopCam() { if (detectRAF) cancelAnimationFrame(detectRAF); detectRAF = 0; hideSceneCam(); }
 $('scene-start').onclick = async () => {
