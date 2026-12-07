@@ -49,7 +49,7 @@ body.leaving #c,body.leaving #title,body.leaving #bar,body.leaving #cam,body.lea
   <input id="rg" type="range" min="0" max="100" value="0" aria-label="卷轴展开程度">
   <div id="tip">张开手掌，卷轴沿山河展开；握拳收起。展开后用食指指向光点，指向右下「入卷」停留 1 秒进入官网。没有摄像头：滚轮 / 滑块 / 点击画面，鼠标悬停光点。</div>
 </div>
-<a id="enter" href="site/index.html" aria-label="进入官网"><span>入卷 · 进入官网</span><span class="enter-sub">指向停留 1 秒 / 点击</span><i class="enter-fill"></i></a>
+<a id="enter" href="site/index.html" data-live-href="https://shinelu308.github.io/smilodon-scroll/site/index.html" aria-label="进入官网"><span>入卷 · 进入官网</span><span class="enter-sub">指向停留 1 秒 / 点击</span><i class="enter-fill"></i></a>
 <div id="veil" aria-hidden="true"></div>
 
 <script type="module">
@@ -169,7 +169,11 @@ function enterSite() {
   document.body.style.setProperty('--vx', ((r.left + r.width / 2) / innerWidth * 100).toFixed(1) + '%');
   document.body.style.setProperty('--vy', ((r.top + r.height / 2) / innerHeight * 100).toFixed(1) + '%');
   document.body.classList.add('leaving');
-  setTimeout(() => { location.href = enterEl.getAttribute('href') + '?from=scroll'; }, 880);
+  // WorkBuddy 的 static-html 预览只托管单个 HTML，/site/ 子路径会 Forbidden；
+  // 在这种预览壳里直接跳公网，本地/线上正常路径仍走同目录 site/。
+  const shell = location.pathname.includes('/static-html/') || location.protocol === 'file:';
+  const dest = shell ? enterEl.dataset.liveHref : enterEl.getAttribute('href');
+  setTimeout(() => { location.href = dest + '?from=scroll'; }, 880);
 }
 enterEl.addEventListener('click', e => { e.preventDefault(); enterSite(); });
 enterEl.addEventListener('pointerenter', () => { enterHover = true; });
