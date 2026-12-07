@@ -1241,7 +1241,7 @@ function enableGestures(){
     if(gestureState==="loading"&&gStatus)gStatus.textContent="加载较慢 · 请稍候，或改用滚动 / 鼠标 / 触摸";
   },10000);
   var chain=window.Hands?Promise.resolve():loadScript(MP_BASE+"hands.js");
-  chain.then(function(){
+  var ready=chain.then(function(){
     return navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:"user"},audio:false});
   }).then(function(stream){
     camStream=stream;camVid.srcObject=stream;
@@ -1271,14 +1271,18 @@ function enableGestures(){
     clearTimeout(handshake);
     if(gStatus)gStatus.textContent="识别引擎已就绪 · 请伸手到画面中";
     camCv.classList.add("on");
+    window.__sceneCamStream=camStream;   /* 供新 S0 复用同一路摄像头，避免第二路 wasm */
     pump();
-  }).catch(function(){
+    return true;
+  }).catch(function(e){
     gestureState="off";gestureActive=false;setBtns("off");
     clearTimeout(handshake);
     if(gStatus)gStatus.textContent="手势不可用 · 请改用滚动 / 鼠标 / 触摸";
     camCv.classList.remove("on");
     if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}
+    throw e;
   });
+  return ready;
 }
 gbtnS0.addEventListener("click",enableGestures);
 gbtnS1.addEventListener("click",enableGestures);
@@ -1324,6 +1328,7 @@ function pump(){
   }else setTimeout(pump,120);
 }
 function palm(l){return{x:(l[0].x+l[9].x)/2,y:(l[0].y+l[9].y)/2}}
+function D2(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function onHands(res){
   diagFrames++;
   var lms=res.multiHandLandmarks||[];
@@ -1343,6 +1348,16 @@ function onHands(res){
     gestureOpen+=(clamp01(Math.abs(p.x-0.5)*2)-gestureOpen)*0.22;
     if(s0Active)setOpen(gestureOpen);
     if(openState.v>=0.98)openGArmed=false;
+  }
+  /* 新 S0 卷轴共用本单例：单手张开度 → 展开，食指位置 → 光点指针 */
+  if(lms.length>=1&&window.__sceneFromHands){
+    var l=lms[0];
+    var tip=[4,8,12,16,20],base=D2(l[0],l[9])||1;
+    var openTip=tip.reduce(function(s,k){return s+D2(l[k],l[0])},0)/5/base;
+    window.__sceneFromHands({
+      open:clamp01((openTip-0.9)/1.1),
+      x:l[8].x,y:l[8].y,t:performance.now()
+    });
   }
   /* depth：伸出手指根数 → 问题（1/2/3 根 → 01/02/03，4-5 根 → 满值，挥手 → 归零） */
   if(lms.length>=1){
@@ -1426,6 +1441,8 @@ window.addEventListener("resize",function(){window.__buildStars();renderS0();ren
 renderS0();renderS1();
 
 window.__setOpenFromScene = setOpen;
+window.enableGestures = enableGestures;
+Object.defineProperty(window, 'gestureHands', { get: function(){ return gestureHands; }, configurable: true });
 onScroll();
 })();
 </script>
@@ -1538,55 +1555,53 @@ function loop(now) {
   $('scene-rg').value = Math.round(p * 100);
   if (window.__setOpenFromScene) window.__setOpenFromScene(p);
   // 手势把卷轴展开到底后，把滚动位置推到 S0 末端，继续下滑就进入 S1
-  if (camStream && p > .98 && !sceneArmed) { sceneArmed = true; syncScroll(1); }
+  if (window.__sceneCamStream && p > .98 && !sceneArmed) { sceneArmed = true; syncScroll(1); }
   if (p < .5) sceneArmed = false;
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
 
-let camStream = null, detectRAF = 0;
-function stopCam() {
-  if (!camStream) return;
-  camStream.getTracks().forEach(t => t.stop()); camStream = null;
-  if (detectRAF) cancelAnimationFrame(detectRAF); detectRAF = 0;
-  $('scene-cam').classList.remove('on'); $('scene-start').style.display = '';
-}
-const D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+/* 新 S0 复用页面唯一的 Hands 单例（老版），不再加载第二套 wasm */
+window.__sceneFromHands = ({ open, x, y, t }) => {
+  handAt = t;
+  target = clamp(open);
+  cur.x = clamp((1 - x - .5) * 1.3 + .5); cur.y = clamp((y - .5) * 1.3 + .5);
+};
+let detectRAF = 0;
+function hideSceneCam() { $('scene-cam').classList.remove('on'); $('scene-start').style.display = ''; }
+function stopCam() { if (detectRAF) cancelAnimationFrame(detectRAF); detectRAF = 0; hideSceneCam(); }
 $('scene-start').onclick = async () => {
   const btn = $('scene-start'), v = $('scene-v'), ov = $('scene-ov'), o = ov.getContext('2d');
   btn.textContent = '加载中…'; btn.disabled = true;
   try {
-    camStream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' }, audio: false });
-    v.srcObject = camStream; await v.play(); ov.width = v.videoWidth; ov.height = v.videoHeight;
-    const { HandLandmarker, FilesetResolver } = await import('./assets/vision_bundle.mjs');
-    const fileset = await FilesetResolver.forVisionTasks('./assets/wasm');
-    let hl;
-    try { hl = await HandLandmarker.createFromOptions(fileset, { baseOptions: { modelAssetPath: './assets/hand_landmarker.task', delegate: 'GPU' }, runningMode: 'VIDEO', numHands: 1 }); }
-    catch (e) { hl = await HandLandmarker.createFromOptions(fileset, { baseOptions: { modelAssetPath: './assets/hand_landmarker.task', delegate: 'CPU' }, runningMode: 'VIDEO', numHands: 1 }); }
+    if (typeof window.enableGestures !== 'function') throw new Error('手势引擎未就绪');
+    /* 引擎已由 S1 启用则只接画面，否则走统一初始化 */
+    if (window.__sceneCamStream) {
+      v.srcObject = window.__sceneCamStream;
+    } else {
+      await window.enableGestures();
+      const stream = window.__sceneCamStream;
+      if (!stream) throw new Error('摄像头未就绪');
+      v.srcObject = stream;
+    }
+    await v.play().catch(() => {});
+    ov.width = v.videoWidth || 640; ov.height = v.videoHeight || 480;
     btn.style.display = 'none'; $('scene-cam').classList.add('on');
     let lt = -1;
     const tick = () => {
-      if (!camStream) return;
-      if (v.currentTime !== lt) {
+      if (!window.__sceneCamStream) { hideSceneCam(); return; }
+      if (v.currentTime !== lt && window.gestureHands) {
         lt = v.currentTime;
-        const l = hl.detectForVideo(v, performance.now()).landmarks[0];
         o.clearRect(0, 0, ov.width, ov.height);
-        if (l) {
-          handAt = performance.now();
-          const open = [4, 8, 12, 16, 20].reduce((s, k) => s + D(l[k], l[0]), 0) / 5 / D(l[0], l[9]);
-          target = clamp((open - .9) / 1.1);
-          cur.x = clamp((1 - l[8].x - .5) * 1.3 + .5); cur.y = clamp((l[8].y - .5) * 1.3 + .5);
-          o.strokeStyle = 'rgba(201,164,92,.8)'; o.lineWidth = 1.2;
-          HandLandmarker.HAND_CONNECTIONS.forEach(({ start, end }) => { o.beginPath(); o.moveTo(l[start].x * ov.width, l[start].y * ov.height); o.lineTo(l[end].x * ov.width, l[end].y * ov.height); o.stroke(); });
-          l.forEach((q, k) => { const tip = [4, 8, 12, 16, 20].includes(k); o.fillStyle = tip ? '#4FD8E8' : '#E8CF98'; o.beginPath(); o.arc(q.x * ov.width, q.y * ov.height, tip ? 3.5 : 2, 0, 7); o.fill(); });
-        }
+        o.strokeStyle = 'rgba(201,164,92,.6)'; o.lineWidth = 1.2;
+        o.beginPath(); o.arc(cur.x * ov.width, (1 - cur.y) * ov.height, 6, 0, 7); o.stroke();
       }
       detectRAF = requestAnimationFrame(tick);
     };
     tick();
   } catch (e) {
     stopCam(); btn.textContent = '重试'; btn.disabled = false;
-    $('scene-tip').textContent = '摄像头或模型加载失败：' + (e.message || e) + '。可用滚动 / 滑块 / 点击体验。';
+    $('scene-tip').textContent = '手势加载失败：' + (e.message || e) + '。可用滚动 / 滑块 / 点击体验。';
   }
 };
 </script>
