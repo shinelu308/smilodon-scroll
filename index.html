@@ -676,6 +676,48 @@ footer nav a:hover{color:var(--seal)}
   #s2.live .biz4 .card{animation:none;opacity:1;transform:none}
   #reel.fwd .r-night,#reel.fwd .r-paper,#reel.rev .r-night,#reel.rev .r-paper{animation-duration:.2s !important}
 }
+
+/* ── S1 C 满幅大片（最终覆盖：真实照片铺底 + 暖白文字压图） ── */
+#s1{background:#F7F2E8;overflow:hidden}
+#s1 .fog{background:none}
+#s1 .film{position:absolute;inset:0;z-index:0;overflow:hidden;background:#F7F2E8}
+#s1 .film .ph{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.05);transition:opacity .8s ease,transform 6s ease}
+#s1 .film .ph.on{opacity:1;transform:scale(1)}
+#s1 .film .ph[data-ph="team"]{background-image:url("assets/AMwZ3wDqGQ783wNl.jpg")}
+#s1 .film .ph[data-ph="regatta"]{background-image:url("assets/7oGR8dlmnG7CKXXs.jpg")}
+#s1 .film .ph[data-ph="wbc"]{background-image:url("assets/0SqtZdFO8T4diEbp.jpg")}
+#s1 .film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,242,232,.97) 0%,rgba(247,242,232,.9) 34%,rgba(247,242,232,.18) 70%,rgba(247,242,232,.05) 100%)}
+#s1 .s1-cols{position:absolute;inset:0;display:block;padding:0;z-index:3}
+#s1 .layer{position:absolute;left:6%;top:52%;transform:translateY(-50%);width:min(58%,720px);max-width:720px}
+#s1 .layer .eyebrow{font-size:11px;letter-spacing:.17em;color:var(--accent-paper)}
+#s1 .layer .stage{color:var(--accent-paper);font-size:10px;letter-spacing:.2em;margin-top:8px}
+#s1 .roll-num{height:112px;margin-top:22px;overflow:hidden}
+#s1 .roll-num span{font-family:var(--font-serif);font-size:clamp(58px,6.8vw,104px);color:var(--seal);line-height:1;font-weight:400}
+#s1 .q-wrap{margin-top:14px;min-height:0}
+#s1 .q-wrap h2{font-family:var(--font-serif);font-size:clamp(26px,3vw,44px);font-weight:500;line-height:1.3;color:var(--paper-fg)}
+#s1 .layer .rule{width:56px;height:2px;background:var(--accent-paper);margin-top:26px}
+#s1 .layer .prose{color:#5F5344;max-width:470px;font-size:clamp(12px,1.05vw,15px);line-height:1.95;margin-top:22px}
+#s1 .layer .progress-block{margin-top:34px;width:280px}
+#s1 .layer.depart h2,#s1 .layer.depart .prose{opacity:0;transform:translateX(26px);transition:transform .5s ease,opacity .5s ease}
+#s1 .foot{position:absolute;left:6%;bottom:6%;font-size:11px;letter-spacing:.14em;color:var(--accent-paper);z-index:4}
+@media(max-width:768px){
+  #s1 .film::after{background:linear-gradient(180deg,rgba(247,242,232,.96) 0%,rgba(247,242,232,.35) 30%,rgba(247,242,232,0) 58%),linear-gradient(0deg,rgba(247,242,232,.98) 0%,rgba(247,242,232,.92) 42%,rgba(247,242,232,0) 74%)}
+  #s1 .s1-cols{position:absolute;inset:0;padding:0}
+  #s1 .layer{left:24px;right:24px;top:auto;bottom:76px;transform:none;width:auto;max-width:none}
+  #s1 .roll-num{height:70px;margin-top:16px}
+  #s1 .roll-num span{font-size:62px}
+  #s1 .q-wrap h2{font-size:26px}
+  #s1 .layer .prose{font-size:13px;line-height:1.8;margin-top:14px}
+  #s1 .layer .rule{margin-top:16px}
+  #s1 .layer .progress-block{margin-top:18px;width:100%}
+  #s1 .foot{left:24px;bottom:22px}
+}
+@media(max-width:520px){
+  #s1 .roll-num{height:62px}
+  #s1 .roll-num span{font-size:54px}
+  #s1 .q-wrap h2{font-size:23px}
+  #s1 .layer{bottom:68px}
+}
 </style>
 </head>
 <body>
@@ -738,39 +780,25 @@ footer nav a:hover{color:var(--seal)}
 <section id="s1" aria-label="联合主张 互动区">
   <div class="fog"></div>
   <div class="ap-nav"><span class="brand">斯麦乐敦<i>×</i>唯风信息</span><span class="links"><a href="#s2">业务</a><a href="#s3">实力</a><a href="#s3-clients">案例</a><a href="#s4">合作</a></span></div>
+  <div class="film" aria-hidden="true">
+    <div class="ph on" data-ph="team"></div>
+    <div class="ph" data-ph="regatta"></div>
+    <div class="ph" data-ph="wbc"></div>
+  </div>
   <div class="s1-cols">
-    <div class="s1-left">
-      <div class="s1-bg" aria-hidden="true"><img src="assets/nRssC1kRNuDMFOx5.jpg" alt="" loading="lazy"></div>
-      <div class="label">联合主张 · CULTURE × TECHNOLOGY</div>
+    <div class="layer" id="s1-qwrap">
+      <div class="eyebrow">联合主张 · CULTURE × TECHNOLOGY</div>
       <div class="roll-num" aria-hidden="true"><span id="s1-num">01</span></div>
-      <div class="q-wrap" id="s1-qwrap"><h2 id="s1-q">文化为骨，科技为翼。</h2></div>
-      <div class="stage" id="s1-stage">CULTURE</div>
-      <p class="prose">一家懂内容的文化传播公司，与一家懂系统的数字技术公司，以同一支团队、同一套节奏，陪品牌从定义走向增长。</p>
-    </div>
-    <div class="s1-right">
-      <div class="panel-col">
-        <div class="panel st1" id="s1-panel">
-          <div class="p-label label">AI 回答</div>
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-          <div class="pstate ps1">
-            <p>文化，让品牌被看见</p>
-            <div class="bars"><i></i><i></i><i></i></div>
-          </div>
-          <div class="pstate ps2">
-            <p>科技，让增长可持续</p>
-            <div class="bars"><i></i><i></i><i class="beige"></i></div>
-          </div>
-          <div class="pstate ps3">
-            <p>四域并举，一个增长目标</p>
-            <div class="chips"><span class="chip">活动策划</span><span class="chip">体育赛事</span><span class="chip">品牌建设<span class="cdot"></span></span><span class="chip">影视制作</span></div>
-          </div>
-        </div>
-        <div class="progress-block">
-          <div class="progress-head"><span class="label">在场</span><span class="pct" id="s1-pct">0%</span></div>
-          <div class="bar"><div class="fill" id="s1-fill"><span class="flash" id="s1-flash"></span></div></div>
-        </div>
+      <div class="q-wrap"><h2 id="s1-q">文化为骨，<br>科技为翼。</h2></div>
+      <div class="rule"></div>
+      <p class="prose" id="s1-desc">一家懂内容的文化传播公司，与一家懂系统的数字技术公司，以同一支团队、同一套节奏，陪品牌从定义走向增长。</p>
+      <div class="stage" id="s1-stage">CULTURE × TECHNOLOGY</div>
+      <div class="progress-block">
+        <div class="progress-head"><span class="label">在场</span><span class="pct" id="s1-pct">0%</span></div>
+        <div class="bar"><div class="fill" id="s1-fill"><span class="flash" id="s1-flash"></span></div></div>
       </div>
     </div>
+    <div class="foot">斯麦乐敦 × 唯风信息 · 联合呈现</div>
   </div>
 </section>
 </div>
@@ -1230,22 +1258,31 @@ function renderS0(){
   if(v<0.9)openSwept=false;
 }
 
-/* ── S1 渲染：三态互斥 / 连续进度 / 编号翻滚 / 满值转场 ── */
-var s1Panel=$("#s1-panel"),s1Pct=$("#s1-pct"),s1Fill=$("#s1-fill"),s1Flash=$("#s1-flash"),
-    s1Num=$("#s1-num"),s1Q=$("#s1-q"),s1QWrap=$("#s1-qwrap"),s1Stage=$("#s1-stage");
-var QS=["文化为骨，科技为翼。","四域并举，一个增长目标。","让合作从一次项目，走向持续增长。"];
-var STAGES=["CULTURE","DISCIPLINES","PARTNER"];
+/* ── S1 渲染 C 满幅大片：三态整体同步（编号/标题/英文/说明/配图一次到位） ── */
+var s1Pct=$("#s1-pct"),s1Fill=$("#s1-fill"),s1Flash=$("#s1-flash"),
+    s1Num=$("#s1-num"),s1Q=$("#s1-q"),s1QWrap=$("#s1-qwrap"),
+    s1Stage=$("#s1-stage"),s1Desc=$("#s1-desc");
+var s1Phs=[].slice.call(document.querySelectorAll("#s1 .film .ph"));
+var QS=["文化为骨，<br>科技为翼。","四域并举，<br>一个增长目标。","让合作从一次项目，<br>走向持续增长。"];
+var STAGES=["CULTURE × TECHNOLOGY","FOUR DISCIPLINES","PARTNER WITH US"];
+var DESC=[
+  "一家懂内容的文化传播公司，与一家懂系统的数字技术公司，以同一支团队、同一套节奏，陪品牌从定义走向增长。",
+  "活动策划、体育赛事、品牌建设、影视制作——四条业务线共用一套内容标准与交付节奏，围绕同一个增长目标展开。",
+  "一个接口、一套方案、一个目标。从品牌定义到声量建立、用户沉淀与长效复购，把一次合作变成长期增长。"
+];
+var PHOTO=["team","regatta","wbc"];
 var curStage=0,departing=false,collapsing=false,depthArmed=true,depTimer=null;
-function applyPanel(){s1Panel.className="panel st"+(curStage+1)+(departing?" depart":"")+(collapsing?" collapse":"")}
+function applyPanel(){s1QWrap.classList.toggle("depart",departing||collapsing)}
 function setStage(idx){
   if(idx===curStage)return;
   curStage=idx;applyPanel();
-  s1Stage.textContent=STAGES[idx];
-  var num="0"+(idx+1),q=QS[idx];
-  if(reduced){s1Num.textContent=num;s1Q.textContent=q;return}
+  var num="0"+(idx+1),q=QS[idx],en=STAGES[idx],desc=DESC[idx],ph=PHOTO[idx];
+  s1Phs.forEach(function(el){el.classList.toggle("on",el.dataset.ph===ph)});
+  s1Stage.textContent=en;
+  if(reduced){s1Num.textContent=num;s1Q.innerHTML=q;s1Desc.textContent=desc;return}
   s1Num.classList.add("out");s1Q.classList.add("out");
   setTimeout(function(){
-    s1Num.textContent=num;s1Q.textContent=q;
+    s1Num.textContent=num;s1Q.innerHTML=q;s1Desc.textContent=desc;
     s1Num.classList.add("pre");s1Q.classList.add("pre");
     s1Num.classList.remove("out");s1Q.classList.remove("out");
     void s1Num.offsetWidth;
