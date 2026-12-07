@@ -526,10 +526,15 @@ footer .cr{margin-top:10px;font-size:11px;color:var(--paper-mut);font-family:var
 #scene-card b{display:block;font:600 17px "Noto Serif SC","Songti SC",serif;color:#E8CF98;margin-bottom:6px}
 #scene-card span{font-size:13px;color:#b9b2a3;line-height:1.6}
 #scene-pct{display:none}
-#scene-cam{position:absolute;right:20px;bottom:104px;z-index:8;width:180px;aspect-ratio:4/3;border:1px solid rgba(201,164,92,.28);overflow:hidden;opacity:0;transition:opacity .6s}
-#scene-cam.on{opacity:1}
+#scene-cam{position:absolute;right:20px;bottom:104px;z-index:8;width:180px;aspect-ratio:4/3;border:1px solid rgba(201,164,92,.28);overflow:hidden;opacity:0;transition:opacity .6s;pointer-events:none}
+#scene-cam.on{opacity:1;pointer-events:auto}
 #scene-cam video,#scene-cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 #scene-cam video{filter:grayscale(1) contrast(.6) brightness(.55)}
+/* 关闭摄像头：预览窗右上角常驻，一键停流并恢复滚动引导 */
+#scene-cam-off{position:absolute;top:0;right:0;z-index:2;width:26px;height:26px;display:flex;align-items:center;justify-content:center;
+  border:0;border-left:1px solid rgba(201,164,92,.5);border-bottom:1px solid rgba(201,164,92,.5);background:rgba(4,6,12,.92);
+  color:#F0DCA8;font:400 12px/1 system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+#scene-cam-off:hover,#scene-cam-off:focus-visible{background:rgba(192,57,43,.95);color:#fff;outline:none}
 /* ── S0 首屏引导：主=向下滚动；手势=角落次入口（明确写会开摄像头）；进度=贴底细线 ── */
 #scene-bar{position:absolute;inset:0;z-index:8;pointer-events:none}
 #scene-cue{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:11px;white-space:nowrap;text-align:center}
@@ -538,19 +543,20 @@ footer .cr{margin-top:10px;font-size:11px;color:var(--paper-mut);font-family:var
 #scene-cue .cue-arrow{display:block;width:11px;height:11px;margin-bottom:2px;border-right:1.5px solid #E8CF98;border-bottom:1.5px solid #E8CF98;transform:rotate(45deg);animation:cueBob 1.8s ease-in-out infinite}
 @keyframes cueBob{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.55}50%{transform:rotate(45deg) translate(3px,3px);opacity:1}}
 #scene-alt{position:absolute;left:28px;bottom:24px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;max-width:300px;pointer-events:auto}
-#scene-start{pointer-events:auto;padding:4px 0;border:0;border-bottom:1px solid rgba(201,164,92,.45);background:none;color:#d8c39a;font:400 12px "Noto Serif SC","Songti SC",serif;letter-spacing:.1em;cursor:pointer;transition:color .2s,border-color .2s}
+#scene-start{pointer-events:auto;padding:6px 2px;border:0;border-bottom:1px solid rgba(201,164,92,.45);background:none;color:#d8c39a;font:400 12px "Noto Serif SC","Songti SC",serif;letter-spacing:.1em;cursor:pointer;transition:color .2s,border-color .2s}
 #scene-start:hover{color:#F0DCA8;border-bottom-color:#C9A45C}
-#scene-tip{font-size:10.5px;color:#8f98a3;letter-spacing:.02em;text-align:left;line-height:1.5;text-shadow:0 1px 8px #000}
+#scene-tip{font-size:10.5px;color:#a3adb8;letter-spacing:.02em;text-align:left;line-height:1.5;text-shadow:0 1px 8px #000}
 #scene-rg{display:none}
 #scene-prog{position:absolute;left:0;right:0;bottom:0;height:2px;z-index:9;background:rgba(201,164,92,.14);pointer-events:none}
 #scene-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,rgba(201,164,92,.5),#E8CF98);box-shadow:0 0 10px rgba(232,207,152,.5)}
 @media(max-width:640px){
   #scene-title{left:24px;top:20vh;max-width:calc(100% - 48px)}
-  #scene-cam{right:12px;bottom:154px;width:128px}
+  #scene-cam{right:14px;bottom:212px;width:112px}
+  #scene-cam-off{width:20px;height:20px;font-size:10px}
   #scene-cue{bottom:100px}
   #scene-cue span{font-size:13px;letter-spacing:.16em}
   #scene-alt{left:20px;right:20px;bottom:22px;max-width:none;align-items:center;text-align:center}
-  #scene-tip{text-align:center;font-size:10px}
+  #scene-tip{text-align:center;font-size:10.5px;color:#a3adb8}
 }
 </style>
 <style id="s1s4-aprime-css">
@@ -749,7 +755,7 @@ footer nav a:hover{color:var(--seal)}
   <div id="scene-title"><h1>山河为卷，<br>星火燎原</h1><p class="sub">AI 时代的品牌可见度与内容传播</p><p class="hook">当消费者问 AI，它说的是您吗？</p></div>
   <div id="scene-card"><b></b><span></span></div>
   <div id="scene-pct">展开 0%</div>
-  <div id="scene-cam"><video id="scene-v" playsinline muted></video><canvas id="scene-ov"></canvas></div>
+  <div id="scene-cam"><video id="scene-v" playsinline muted></video><canvas id="scene-ov"></canvas><button id="scene-cam-off" type="button" aria-label="关闭摄像头" title="关闭摄像头">✕</button></div>
   <div id="scene-bar">
     <div id="scene-cue"><i class="cue-arrow" aria-hidden="true"></i><span>向下滚动，展开这卷山河</span><small>也可以点击画面直接展开</small></div>
     <div id="scene-alt">
@@ -1395,45 +1401,59 @@ function loadScript(src){
     document.head.appendChild(s);
   });
 }
+function buildHands(){
+  /* SIMD 兼容性探测：不支持 WebAssembly SIMD 时回退到非 SIMD wasm，避免 wasm abort() */
+  var simdOK=false;
+  try{
+    simdOK=WebAssembly.validate(new Uint8Array([
+      0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11
+    ]));
+  }catch(e){}
+  window.__simdOK=simdOK;
+  hands=new window.Hands({locateFile:function(f){
+    /* 非 SIMD 环境：把 simd wasm/js 请求重定向到通用版 */
+    if(!simdOK&&f.indexOf("simd")>=0)return MP_BASE+f.replace("_simd","");
+    return MP_BASE+f;
+  }});
+  hands.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:0.6,minTrackingConfidence:0.5});
+  hands.onResults(onHands);
+  /* 关键：必须等 wasm 运行时 initialize() 完成才能 send()。
+     未就绪时 send() 会触发 Aborted(native code called abort())，且 Emscripten 永久报废。 */
+  return typeof hands.initialize==="function"?Promise.resolve(hands.initialize()):Promise.resolve();
+}
 function enableGestures(){
   if(gestureState==="loading"||gestureState==="on")return;
   gestureState="loading";setBtns("loading");
   var chain=window.Hands?Promise.resolve():loadScript(MP_BASE+"hands.js");
+  /* 手实例只建一次：关闭摄像头后重开只重取视频流，不重复 new Hands（第二套 wasm 会报废） */
   var ready=chain.then(function(){
+    return hands?Promise.resolve():buildHands();
+  }).then(function(){
     return navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:"user"},audio:false});
   }).then(function(stream){
     camStream=stream;camVid.srcObject=stream;
     return camVid.play();
   }).then(function(){
-    /* SIMD 兼容性探测：不支持 WebAssembly SIMD 时回退到非 SIMD wasm，避免 wasm abort() */
-    var simdOK=false;
-    try{
-      simdOK=WebAssembly.validate(new Uint8Array([
-        0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11
-      ]));
-    }catch(e){}
-    window.__simdOK=simdOK;
-    hands=new window.Hands({locateFile:function(f){
-      /* 非 SIMD 环境：把 simd wasm/js 请求重定向到通用版 */
-      if(!simdOK&&f.indexOf("simd")>=0)return MP_BASE+f.replace("_simd","");
-      return MP_BASE+f;
-    }});
-    hands.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:0.6,minTrackingConfidence:0.5});
-    hands.onResults(onHands);
-    /* 关键：必须等 wasm 运行时 initialize() 完成才能 send()。
-       未就绪时 send() 会触发 Aborted(native code called abort())，且 Emscripten 永久报废。 */
-    return typeof hands.initialize==="function"?Promise.resolve(hands.initialize()):Promise.resolve();
-  }).then(function(){
     gestureState="on";gestureActive=true;setBtns("on");
     window.__sceneCamStream=camStream;   /* 供新 S0 复用同一路摄像头，避免第二路 wasm */
+    diagSendFail=0;
     pump();
     return true;
   }).catch(function(e){
     gestureState="off";gestureActive=false;setBtns("off");
     if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}
+    window.__sceneCamStream=null;
     throw e;
   });
   return ready;
+}
+/* 关闭摄像头：停流 + 复位手势状态，保留 hands 实例以便随时重开 */
+function disableGestures(){
+  if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}
+  if(camVid)camVid.srcObject=null;
+  window.__sceneCamStream=null;
+  gestureState="idle";gestureActive=false;setBtns("idle");
+  diagSendFail=0;openGArmed=true;gestureOpen=0;
 }
 gbtnS0.addEventListener("click",enableGestures);
 var diagSend=0,diagSendOk=0,diagSendFail=0,diagFrames=0,diagLastErr="";
@@ -1497,6 +1517,7 @@ renderS0();renderS1();
 
 window.__setOpenFromScene = setOpen;
 window.enableGestures = enableGestures;
+window.disableGestures = disableGestures;
 Object.defineProperty(window, 'gestureHands', { get: function(){ return gestureHands; }, configurable: true });
 onScroll();
 })();
@@ -1524,6 +1545,7 @@ const NODES = [
 
 let p = 0, target = 0, pv = 0, vel = 0, handAt = -1e9, parts = [], hov = -1;
 let detectRAF = 0; /* 提前声明：readScroll() 在初始化时可能直接调用 stopCam()，避免 TDZ 报错中断 S0 渲染 */
+let camOn = false; /* 摄像头预览是否已打开，供主入口按钮切换开关文案 */
 const cur = { x: .5, y: .5 }, par = { x: 0, y: 0 };
 const handOn = () => performance.now() - handAt < 600;
 const scrollRange = () => Math.max(1, track.offsetHeight - s0.offsetHeight);
@@ -1531,7 +1553,7 @@ function syncScroll(v) { window.scrollTo(0, track.offsetTop + scrollRange() * v)
 function readScroll() {
   const y = scrollY, t0 = track.offsetTop, r = scrollRange();
   if (y >= t0 - 2 && y <= t0 + r + 2) target = clamp((y - t0) / r);
-  if (y > t0 + r) stopCam();
+  if (y > t0 + r) shutCam();   /* 滚出首屏即真正停流，不留摄像头常亮 */
 }
 addEventListener('scroll', readScroll, { passive: true }); readScroll();
 $('scene-rg').oninput = e => { target = e.target.value / 100; syncScroll(target); };
@@ -1625,14 +1647,29 @@ window.__sceneFromHands = ({ open, x, y, t }) => {
   target = clamp(open);
   cur.x = clamp((1 - x - .5) * 1.3 + .5); cur.y = clamp((y - .5) * 1.3 + .5);
 };
-function hideSceneCam() { $('scene-cam').classList.remove('on'); $('scene-start').style.display = ''; }
-function stopCam() { if (detectRAF) cancelAnimationFrame(detectRAF); detectRAF = 0; hideSceneCam(); }
+function hideSceneCam(){ $('scene-cam').classList.remove('on'); }
+function stopCam(){ if(detectRAF) cancelAnimationFrame(detectRAF); detectRAF=0; hideSceneCam(); }
+/* 关闭摄像头：停流、收回预览窗、把主入口还原成「开启」；画卷展开度保持不动 */
+function shutCam(){
+  if (!camOn && !window.__sceneCamStream) { stopCam(); return; }   /* 已关闭：只确保 RAF 停下，不重复操作 DOM */
+  stopCam();
+  const v = $('scene-v');
+  if (v) v.srcObject = null;
+  if (typeof window.disableGestures === 'function') window.disableGestures();
+  camOn = false;
+  const btn = $('scene-start');
+  btn.textContent = '开启摄像头 · 用手展开'; btn.disabled = false;
+  const tip = $('scene-tip');
+  if (tip) tip.textContent = '张开手掌展开、握拳收起；画面仅在本机处理，不上传';
+}
+$('scene-cam-off').onclick = (e) => { e.stopPropagation(); shutCam(); };
 $('scene-start').onclick = async () => {
+  if (camOn) { shutCam(); return; }
   const btn = $('scene-start'), v = $('scene-v'), ov = $('scene-ov'), o = ov.getContext('2d');
   btn.textContent = '加载中…'; btn.disabled = true;
   try {
     if (typeof window.enableGestures !== 'function') throw new Error('手势引擎未就绪');
-    /* 引擎已由 S1 启用则只接画面，否则走统一初始化 */
+    /* 引擎已由页面其它入口启用则只接画面，否则走统一初始化 */
     if (window.__sceneCamStream) {
       v.srcObject = window.__sceneCamStream;
     } else {
@@ -1643,7 +1680,10 @@ $('scene-start').onclick = async () => {
     }
     await v.play().catch(() => {});
     ov.width = v.videoWidth || 640; ov.height = v.videoHeight || 480;
-    btn.style.display = 'none'; $('scene-cam').classList.add('on');
+    $('scene-cam').classList.add('on');
+    camOn = true;
+    btn.textContent = '关闭摄像头 · 回到滚动'; btn.disabled = false;
+    $('scene-tip').textContent = '手掌展开、握拳收起；点右上角 ✕ 随时关闭摄像头';
     let lt = -1;
     const tick = () => {
       if (!window.__sceneCamStream) { hideSceneCam(); return; }
