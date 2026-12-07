@@ -620,7 +620,8 @@ h2 em{font-style:normal;color:var(--seal)}
 #s2 h2{color:var(--paper-fg)}
 #s2 .credit{color:var(--paper-mut)}
 .biz4{margin-top:54px;display:grid;grid-template-columns:repeat(4,1fr);gap:2.4%}
-.biz4 .card{border:1px solid var(--hair-paper);background:#FBF8F1;overflow:hidden}
+.biz4 .card{border:1px solid var(--hair-paper);background:#FBF8F1;overflow:hidden;display:flex;flex-direction:column}
+.biz4 .card .meta{flex:1 1 auto}
 #s2.live .biz4 .card{animation:apUp .8s cubic-bezier(.2,.8,.2,1) both}
 #s2.live .biz4 .card:nth-child(2){animation-delay:.12s}
 #s2.live .biz4 .card:nth-child(3){animation-delay:.24s}
@@ -675,6 +676,7 @@ footer nav a:hover{color:var(--seal)}
 @media(max-width:1024px){
   .biz4{grid-template-columns:repeat(2,1fr);gap:18px}
   #s2,#s3,#s4{padding-left:6%;padding-right:6%}
+  #s3,#s4{padding-left:6%}
 }
 @media(max-width:768px){
   .ap-nav{left:24px;right:24px;top:16px;padding-bottom:10px}
@@ -742,6 +744,91 @@ footer nav a:hover{color:var(--seal)}
   #s1 .layer{bottom:68px}
 }
 </style>
+<style id="s1-a-thread-css">
+/* ═══ A 一卷到底：S1 改为墨色卷心（同源山河续移 + 竖排卷标 + 装裱图卡） ═══ */
+#s1-track{background:#0B0E16}
+#s1{background:#0B0E16;height:100svh;max-height:none;min-height:640px}
+#s1 .fog,#s1 .ap-nav,#s1 .film{display:none}
+#s1 .a1bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+#s1 .a1bg img{position:absolute;left:-3%;top:0;width:106%;height:100%;object-fit:cover;object-position:50% 46%;
+  filter:grayscale(.3) brightness(.72) contrast(1.02);will-change:transform}
+#s1 .a1veil{position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(11,14,22,.94) 0%,rgba(11,14,22,.42) 8%,rgba(11,14,22,0) 20%),
+             linear-gradient(90deg,rgba(8,10,17,.94) 0%,rgba(8,10,17,.82) 42%,rgba(8,10,17,.28) 76%,rgba(8,10,17,.2) 100%)}
+#s1 .vlabel{position:absolute;left:3.6vw;top:17vh;z-index:4;writing-mode:vertical-rl;
+  font:400 12px/1 var(--font-serif);letter-spacing:.34em;color:var(--accent-gold)}
+#s1 .s1-cols{position:absolute;inset:0;display:block;padding:0;z-index:3}
+#s1 .layer{position:absolute;left:7.4vw;top:50%;transform:translateY(-50%);width:min(44%,540px);max-width:540px}
+#s1 .layer .eyebrow{font:400 11px/1 var(--font-inter);letter-spacing:.2em;color:var(--accent-gold)}
+#s1 .roll-num{height:42px;margin-top:10px;overflow:visible;opacity:1;display:flex;align-items:center}
+#s1 .roll-num span{display:block;font-family:var(--font-serif);font-weight:400;font-size:34px;line-height:1;color:#E8CF98;letter-spacing:.08em}
+#s1 .q-wrap{margin-top:14px;min-height:0;overflow:visible}
+#s1 .q-wrap h2{font-family:var(--font-serif);font-weight:500;font-size:clamp(26px,3vw,42px);line-height:1.32;color:#EDE7DA}
+#s1 .layer .rule{width:56px;height:2px;background:var(--accent-gold);margin-top:20px}
+#s1 .layer .prose{color:#a9a294;max-width:430px;font-size:clamp(13px,1.05vw,15px);line-height:1.95;margin-top:16px}
+#s1 .layer .stage{color:var(--accent-gold);font-size:10px;letter-spacing:.2em;margin-top:14px}
+#s1 .chn{display:flex;align-items:center;gap:9px;margin-top:20px;font-size:11px;letter-spacing:.1em;color:#6f6a60}
+#s1 .chn b{font:500 12px/1 var(--font-inter);color:#E8CF98;letter-spacing:.1em}
+#s1 .chn i{width:13px;height:1px;background:rgba(201,164,92,.4)}
+#s1 .chn span{transition:color .4s ease}
+#s1 .chn span.on{color:#E8CF98}
+#s1 .mount{position:absolute;right:5.4vw;top:50%;transform:translateY(-50%);width:min(34%,440px);aspect-ratio:4/3;
+  padding:8px;border:1px solid rgba(201,164,92,.5);background:rgba(6,8,15,.55);z-index:3}
+#s1 .mount img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.02) brightness(.9);transition:opacity .42s ease}
+#s1 .mount i{position:absolute;width:14px;height:14px;border:1px solid #E8CF98;opacity:.8}
+#s1 .mount .c1{left:-1px;top:-1px;border-right:0;border-bottom:0}
+#s1 .mount .c2{right:-1px;top:-1px;border-left:0;border-bottom:0}
+#s1 .mount .c3{left:-1px;bottom:-1px;border-right:0;border-top:0}
+#s1 .mount .c4{right:-1px;bottom:-1px;border-left:0;border-top:0}
+#s1 .foot{position:absolute;left:7.4vw;right:5.4vw;bottom:5vh;display:flex;justify-content:space-between;
+  font-size:11px;letter-spacing:.14em;color:#8a8478;z-index:4}
+@media(max-width:900px){
+  #s1 .a1bg img{left:0;width:100%;object-position:52% 40%;filter:grayscale(.4) brightness(.5)}
+  #s1 .a1veil{background:linear-gradient(180deg,rgba(8,10,17,.55) 0%,rgba(8,10,17,.9) 46%,rgba(8,10,17,.97) 100%)}
+  #s1 .vlabel{left:16px;top:24px;font-size:10px}
+  #s1 .layer{left:24px;right:24px;top:auto;bottom:170px;transform:none;width:auto;max-width:none}
+  #s1 .roll-num{height:34px;margin-top:10px}
+  #s1 .roll-num span{font-size:26px}
+  #s1 .q-wrap h2{font-size:26px}
+  #s1 .layer .prose{font-size:13px;line-height:1.85;margin-top:12px}
+  #s1 .layer .rule{margin-top:14px}
+  #s1 .chn{margin-top:14px;font-size:10px}
+  #s1 .mount{left:24px;right:24px;top:auto;bottom:54px;width:auto;height:104px;aspect-ratio:auto;transform:none;padding:6px}
+  #s1 .foot{left:24px;right:24px;bottom:14px;font-size:10px}
+}
+@media(max-width:520px){
+  #s1 .layer{bottom:150px}
+  #s1 .q-wrap h2{font-size:23px}
+  #s1 .mount{height:88px;bottom:48px}
+}
+/* ═══ A 一卷到底：S2 由墨转纸 + S2–S4 竖排卷标 ═══ */
+#s2{
+  background:linear-gradient(180deg,#0B0E16 0,#0B0E16 76px,#1A1712 150px,#3D3427 208px,#A79C86 252px,#F7F2E8 292px,#F7F2E8 100%);
+  padding-top:292px;
+}
+#s2::before{content:"";position:absolute;left:0;right:0;top:292px;height:1px;z-index:2;
+  background:linear-gradient(90deg,rgba(201,164,92,0),rgba(201,164,92,.55),rgba(201,164,92,0))}
+.vol{position:absolute;left:3.1vw;writing-mode:vertical-rl;font:400 12px/1 var(--font-serif);
+  letter-spacing:.3em;color:#A8814A;z-index:6;pointer-events:none}
+#s2 .vol{top:296px;color:#B08A4E}
+#s3 .vol{top:112px}
+#s4 .vol{top:112px}
+#s3{padding-left:88px}
+#s4{padding-left:88px}
+/* S4 落款：把 compliance 的圆点升级为真印章 */
+#s4 .seal-dot{position:absolute;left:0;top:-4px;width:40px;height:40px;border:1.5px solid var(--seal);
+  border-radius:0;background:none;display:flex;align-items:center;justify-content:center;margin:0;transform:rotate(-2deg)}
+#s4 .seal-dot::after{content:'唯';font:600 17px/1 var(--font-serif);color:var(--seal)}
+#s4 .compliance{position:relative;background:none;border:0;padding-left:52px;min-height:44px}
+@media(max-width:900px){
+  .vol{display:none}
+  #s3,#s4{padding-left:24px;padding-right:24px}
+  #s2 h2 em{display:block}
+  #s1 .vlabel{font-size:10px;opacity:.75}
+  #s2{padding-top:200px;background:linear-gradient(180deg,#0B0E16 0,#0B0E16 40px,#1A1712 96px,#8A8070 150px,#F7F2E8 182px,#F7F2E8 100%)}
+  #s2::before{top:182px}
+}
+</style>
 </head>
 <body>
 <div id="progress-line" data-lvt-eid="7c45976d19"></div>
@@ -802,16 +889,12 @@ footer nav a:hover{color:var(--seal)}
 </section>
 </div>
 
-<!-- ═══ S1 抬手成场 · 手势三态 ═══ -->
+<!-- ═══ S1 卷一 · 联合主张（墨色卷心 · 滚动分章） ═══ -->
 <div id="s1-track">
-<section id="s1" aria-label="联合主张 互动区">
-  <div class="fog"></div>
-  <div class="ap-nav"><span class="brand">斯麦乐敦<i>×</i>唯风信息</span><span class="links"><a href="#s2">业务</a><a href="#s3">实力</a><a href="#s3-clients">案例</a><a href="#s4">合作</a></span></div>
-  <div class="film" aria-hidden="true">
-    <div class="ph on" data-ph="team"></div>
-    <div class="ph" data-ph="regatta"></div>
-    <div class="ph" data-ph="wbc"></div>
-  </div>
+<section id="s1" aria-label="卷一 联合主张">
+  <div class="a1bg" id="s1-bg"><img id="s1-bgimg" src="assets/bg-open.jpg" alt="" aria-hidden="true" fetchpriority="low"></div>
+  <div class="a1veil" aria-hidden="true"></div>
+  <div class="vlabel" aria-hidden="true">卷一 · 联合主张</div>
   <div class="s1-cols">
     <div class="layer" id="s1-qwrap">
       <div class="eyebrow">联合主张 · CULTURE × TECHNOLOGY</div>
@@ -820,12 +903,15 @@ footer nav a:hover{color:var(--seal)}
       <div class="rule"></div>
       <p class="prose" id="s1-desc">一家懂内容的文化传播公司，与一家懂系统的数字技术公司，以同一支团队、同一套节奏，陪品牌从定义走向增长。</p>
       <div class="stage" id="s1-stage">CULTURE × TECHNOLOGY</div>
-      <div class="progress-block">
-        <div class="progress-head"><span class="label">在场</span><span class="pct" id="s1-pct">0%</span></div>
-        <div class="bar"><div class="fill" id="s1-fill"><span class="flash" id="s1-flash"></span></div></div>
+      <div class="chn" id="s1-chn" aria-hidden="true">
+        <b id="s1-chn-n">01</b><span>联合</span><i></i><span id="s1-chn-2">02 四域</span><i></i><span id="s1-chn-3">03 承诺</span>
       </div>
     </div>
-    <div class="foot">斯麦乐敦 × 唯风信息 · 联合呈现</div>
+    <div class="mount" id="s1-mount">
+      <img id="s1-photo" src="assets/AMwZ3wDqGQ783wNl.jpg" alt="斯麦乐敦 × 唯风信息 团队">
+      <i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i>
+    </div>
+    <div class="foot"><span>卷一 / 四</span><span>继续向下 ↓</span></div>
   </div>
 </section>
 </div>
@@ -833,6 +919,7 @@ footer nav a:hover{color:var(--seal)}
 
 <!-- ═══ S2 引擎 ═══ -->
 <section id="s2" data-lvt-eid="5f89fedfde">
+  <div class="vol" aria-hidden="true">卷二 · 四域</div>
   <div class="head" data-lvt-eid="8e0a62cf1b">
     <div data-lvt-eid="ce5d00c37b">
       <div class="label" data-lvt-eid="ffe9d60884">四域并举 · FOUR DISCIPLINES</div>
@@ -885,6 +972,7 @@ footer nav a:hover{color:var(--seal)}
 
 <!-- ═══ S3 护城河 ═══ -->
 <section id="s3" class="paper-zone" data-lvt-eid="8ef96702a1">
+  <div class="vol" aria-hidden="true">卷三 · 证据</div>
   <div class="label" data-lvt-eid="7e76d8f152">实力背书 · PROOF</div>
   <h2 data-lvt-eid="c41c99f274">被验证的，<em>不只是创意。</em></h2>
   <div class="moat" data-lvt-eid="9b9c9e0d4d">
@@ -966,6 +1054,7 @@ footer nav a:hover{color:var(--seal)}
 
 <!-- ═══ S4 取证 ═══ -->
 <section id="s4" class="paper-zone" data-lvt-eid="f558f96c19">
+  <div class="vol" aria-hidden="true">卷四 · 落款</div>
   <div class="lead" data-lvt-eid="af9a7fade1">
     <div class="label" data-lvt-eid="fc4a6a8cec">合作引导 · PARTNER WITH US</div>
     <h2 data-lvt-eid="6fedac6ecb">让合作从一次项目，<em>走向持续增长。</em></h2>
@@ -1285,11 +1374,12 @@ function renderS0(){
   if(v<0.9)openSwept=false;
 }
 
-/* ── S1 渲染 C 满幅大片：三态整体同步（编号/标题/英文/说明/配图一次到位） ── */
-var s1Pct=$("#s1-pct"),s1Fill=$("#s1-fill"),s1Flash=$("#s1-flash"),
-    s1Num=$("#s1-num"),s1Q=$("#s1-q"),s1QWrap=$("#s1-qwrap"),
-    s1Stage=$("#s1-stage"),s1Desc=$("#s1-desc");
-var s1Phs=[].slice.call(document.querySelectorAll("#s1 .film .ph"));
+/* ── S1 卷一 · 墨色卷心：三章由滚动推进（无指针横移、无伪仪表盘） ── */
+var s1Num=$("#s1-num"),s1Q=$("#s1-q"),s1QWrap=$("#s1-qwrap"),
+    s1Stage=$("#s1-stage"),s1Desc=$("#s1-desc"),
+    s1Photo=$("#s1-photo"),s1BgImg=$("#s1-bgimg"),
+    s1ChnN=$("#s1-chn-n"),
+    s1ChnSpans=[].slice.call(document.querySelectorAll("#s1-chn span"));
 var QS=["文化为骨，<br>科技为翼。","四域并举，<br>一个增长目标。","让合作从一次项目，<br>走向持续增长。"];
 var STAGES=["CULTURE × TECHNOLOGY","FOUR DISCIPLINES","PARTNER WITH US"];
 var DESC=[
@@ -1297,15 +1387,20 @@ var DESC=[
   "活动策划、体育赛事、品牌建设、影视制作——四条业务线共用一套内容标准与交付节奏，围绕同一个增长目标展开。",
   "一个接口、一套方案、一个目标。从品牌定义到声量建立、用户沉淀与长效复购，把一次合作变成长期增长。"
 ];
-var PHOTO=["team","regatta","wbc"];
-var curStage=0,departing=false,collapsing=false,depthArmed=true,depTimer=null;
-function applyPanel(){s1QWrap.classList.toggle("depart",departing||collapsing)}
+var PHOTO_SRC=["assets/AMwZ3wDqGQ783wNl.jpg","assets/7oGR8dlmnG7CKXXs.jpg","assets/0SqtZdFO8T4diEbp.jpg"];
+var curStage=-1;
+if(s1Photo)s1Photo.addEventListener("load",function(){s1Photo.style.opacity=1});
 function setStage(idx){
   if(idx===curStage)return;
-  curStage=idx;applyPanel();
-  var num="0"+(idx+1),q=QS[idx],en=STAGES[idx],desc=DESC[idx],ph=PHOTO[idx];
-  s1Phs.forEach(function(el){el.classList.toggle("on",el.dataset.ph===ph)});
+  curStage=idx;
+  var num="0"+(idx+1),q=QS[idx],en=STAGES[idx],desc=DESC[idx],ph=PHOTO_SRC[idx];
   s1Stage.textContent=en;
+  if(s1ChnN)s1ChnN.textContent=num;
+  s1ChnSpans.forEach(function(el,i){el.classList.toggle("on",i===idx)});
+  if(s1Photo&&s1Photo.getAttribute("src")!==ph){
+    if(reduced){s1Photo.src=ph;s1Photo.style.opacity=1}
+    else{s1Photo.style.opacity=0;setTimeout(function(){s1Photo.src=ph},180)}
+  }
   if(reduced){s1Num.textContent=num;s1Q.innerHTML=q;s1Desc.textContent=desc;return}
   s1Num.classList.add("out");s1Q.classList.add("out");
   setTimeout(function(){
@@ -1317,24 +1412,10 @@ function setStage(idx){
   },210);
 }
 function renderS1(){
-  var raw=depthState.v,v=depthArmed?raw:0;
-  s1Pct.textContent=Math.round(v*100)+"%";
-  s1Fill.style.width=(v*100).toFixed(2)+"%";
-  if(!departing)setStage(v<0.33?0:v<0.66?1:2);
-  if(raw>=0.98&&depthArmed&&!departing){
-    depthArmed=false;departing=true;
-    if(!reduced){
-      s1Flash.classList.remove("go");void s1Flash.offsetWidth;s1Flash.classList.add("go");
-      s1Pct.classList.add("bump");setTimeout(function(){s1Pct.classList.remove("bump")},300);
-    }
-    applyPanel();s1QWrap.classList.add("depart");
-    clearTimeout(depTimer);
-    depTimer=setTimeout(function(){
-      departing=false;s1QWrap.classList.remove("depart");
-      setStage(0);applyPanel();
-    },1200);
-  }
-  if(raw<0.6&&!depthArmed&&!collapsing)depthArmed=true;
+  var v=depthState.v;
+  /* 同源山河随滚动横移 6%，让「顺着卷往下看」成立 */
+  if(s1BgImg)s1BgImg.style.transform="translateX("+(-6*v).toFixed(2)+"%)";
+  setStage(v<0.34?0:v<0.68?1:2);
 }
 function setOpen(v){openState.v=clamp01(v);renderS0()}
 function setDepth(v){depthState.v=clamp01(v);renderS1()}
@@ -1352,11 +1433,7 @@ s0.addEventListener("pointermove",function(e){
   var r=s0.getBoundingClientRect();
   setOpen((e.clientX-r.left)/r.width);
 });
-s1.addEventListener("pointermove",function(e){
-  if(e.pointerType!=="mouse")return;
-  var r=s1.getBoundingClientRect();
-  setDepth((e.clientX-r.left)/r.width);
-});
+s1.addEventListener("pointermove",function(){/* 已移除：S1 不再由横向指针驱动，改为滚动分章 */});
 /* S0 双指 pinch-out */
 (function(){
   var p0=null,base=0;
@@ -1367,20 +1444,7 @@ s1.addEventListener("pointermove",function(e){
   },{passive:false});
   s0.addEventListener("touchend",function(e){if(e.touches.length<2)p0=null},{passive:true});
 })();
-/* S1 横向拖拽 */
-(function(){
-  var sx=null,sy=0,base=0,mode=null;
-  s1.addEventListener("touchstart",function(e){
-    if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY;base=depthState.v;mode=null}
-  },{passive:true});
-  s1.addEventListener("touchmove",function(e){
-    if(e.touches.length!==1||sx===null)return;
-    var dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;
-    if(mode===null&&(Math.abs(dx)>10||Math.abs(dy)>10))mode=Math.abs(dx)>Math.abs(dy)?"h":"v";
-    if(mode==="h"){setDepth(base+dx/s1.clientWidth);e.preventDefault()}
-  },{passive:false});
-  s1.addEventListener("touchend",function(){sx=null;mode=null},{passive:true});
-})();
+/* S1 只跟随垂直滚动：横向拖拽已移除，避免与页面纵向滚动打架 */
 
 /* ── 共享 MediaPipe Hands：单实例单流，点击后才初始化（仅服务 S0 卷轴） ── */
 var hands=null,camStream=null,gestureState="idle";
