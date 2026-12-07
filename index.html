@@ -26,6 +26,15 @@ html,body{height:100%;background:#06080F;overflow:hidden;color:#EDE7DA;font-fami
 #start{pointer-events:auto;height:44px;padding:0 30px;border-radius:22px;border:1px solid #C9A45C;background:rgba(201,164,92,.1);color:#E8CF98;font:500 15px "Noto Serif SC","Songti SC",serif;letter-spacing:.3em;cursor:pointer;box-shadow:0 0 24px rgba(201,164,92,.25)}
 #tip{font-size:13px;color:#c3cbd4;letter-spacing:.04em;text-align:center;padding:0 16px;text-shadow:0 1px 10px #000,0 0 4px #000;line-height:1.6}
 #rg{pointer-events:auto;width:min(320px,70vw);accent-color:#C9A45C}
+/* 进入官网：展开到九成后浮出，鼠标点击 / 手指导引停留两种触发 */
+#enter{position:fixed;right:6vw;bottom:8vh;z-index:6;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:14px 22px 16px;border:1px solid rgba(201,164,92,.65);background:linear-gradient(135deg,rgba(12,15,24,.86),rgba(26,22,17,.78));backdrop-filter:blur(10px);color:#F0DCAE;text-decoration:none;font:500 16px "Noto Serif SC","Songti SC",serif;letter-spacing:.22em;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .3s;box-shadow:0 0 0 rgba(201,164,92,0)}
+#enter.on{opacity:1;transform:none;pointer-events:auto;box-shadow:0 0 34px rgba(201,164,92,.28)}
+#enter:hover{box-shadow:0 0 44px rgba(255,214,140,.45)}
+#enter .enter-sub{font:400 11px/1.4 "Noto Sans SC",sans-serif;letter-spacing:.12em;color:#a9a293}
+#enter .enter-fill{position:absolute;left:0;bottom:0;height:2px;width:calc(var(--hold,0) * 100%);background:linear-gradient(90deg,#C9A45C,#FFE0A0);box-shadow:0 0 12px rgba(255,214,140,.8);transition:width .08s linear}
+#veil{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:0;transform:scale(.06);transform-origin:var(--vx,70%) var(--vy,80%);background:radial-gradient(circle at var(--vx,70%) var(--vy,80%),rgba(255,235,190,.98) 0%,rgba(201,164,92,.86) 10%,rgba(18,19,25,.96) 32%,#06080F 68%);transition:transform .9s cubic-bezier(.55,0,.2,1),opacity .9s ease}
+body.leaving #veil{opacity:1;transform:scale(1)}
+body.leaving #c,body.leaving #title,body.leaving #bar,body.leaving #cam,body.leaving #card,body.leaving #pct{opacity:0!important;filter:blur(7px);transition:opacity .55s ease,filter .7s ease}
 :focus-visible{outline:2px solid #4FD8E8;outline-offset:3px}
 </style>
 </head>
@@ -38,8 +47,10 @@ html,body{height:100%;background:#06080F;overflow:hidden;color:#EDE7DA;font-fami
 <div id="bar">
   <button id="start">请抬手</button>
   <input id="rg" type="range" min="0" max="100" value="0" aria-label="卷轴展开程度">
-  <div id="tip">张开手掌，卷轴沿山河展开；握拳收起。展开后用食指指向光点。没有摄像头：滚轮 / 滑块 / 点击画面，鼠标悬停光点。</div>
+  <div id="tip">张开手掌，卷轴沿山河展开；握拳收起。展开后用食指指向光点，指向右下「入卷」停留 1 秒进入官网。没有摄像头：滚轮 / 滑块 / 点击画面，鼠标悬停光点。</div>
 </div>
+<a id="enter" href="site/index.html" aria-label="进入官网"><span>入卷 · 进入官网</span><span class="enter-sub">指向停留 1 秒 / 点击</span><i class="enter-fill"></i></a>
+<div id="veil" aria-hidden="true"></div>
 
 <script type="module">
 const $$ = id => document.getElementById(id), $ = $$, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -149,6 +160,30 @@ function frame(now) {
   if (handOn()) { g.strokeStyle = '#E8CF98'; g.lineWidth = 2 * DPR; g.beginPath(); g.arc(cx, cy, 9 * DPR, 0, 7); g.stroke(); g.fillStyle = '#E8CF98'; g.beginPath(); g.arc(cx, cy, 2.5 * DPR, 0, 7); g.fill(); }
 }
 
+/* ---------- 卷轴 → 官网：停留/点击触发，纸面暖光包住画面后换页 ---------- */
+let enterHold = 0, enterHover = false, entered = false;
+const enterEl = $('enter');
+function enterSite() {
+  if (entered) return; entered = true;
+  const r = enterEl.getBoundingClientRect();
+  document.body.style.setProperty('--vx', ((r.left + r.width / 2) / innerWidth * 100).toFixed(1) + '%');
+  document.body.style.setProperty('--vy', ((r.top + r.height / 2) / innerHeight * 100).toFixed(1) + '%');
+  document.body.classList.add('leaving');
+  setTimeout(() => { location.href = enterEl.getAttribute('href') + '?from=scroll'; }, 880);
+}
+enterEl.addEventListener('click', e => { e.preventDefault(); enterSite(); });
+enterEl.addEventListener('pointerenter', () => { enterHover = true; });
+enterEl.addEventListener('pointerleave', () => { enterHover = false; });
+function updateEnter(dt) {
+  const r = enterEl.getBoundingClientRect(), x = cur.x * innerWidth, y = cur.y * innerHeight;
+  const handOver = !entered && p > .92 && x >= r.left - 8 && x <= r.right + 8 && y >= r.top - 8 && y <= r.bottom + 8;
+  const over = enterHover || handOver;
+  enterHold = clamp(enterHold + (over ? dt / 1.05 : -dt * 2.5));
+  enterEl.style.setProperty('--hold', enterHold.toFixed(3));
+  enterEl.classList.toggle('on', !entered && p > .92);
+  if (enterHold >= 1) enterSite();
+}
+
 let last = performance.now();
 function loop(now) {
   const dt = Math.min(.05, (now - last) / 1000) || .016; last = now;
@@ -157,6 +192,7 @@ function loop(now) {
   if (target < p && p < .08) p = Math.max(target, p - dt * .5);
   vel = (p - pv) / dt; pv = p;
   par.x += ((cur.x - .5) * 2 - par.x) * Math.min(1, dt * 3); par.y += ((cur.y - .5) * 2 - par.y) * Math.min(1, dt * 3);
+  updateEnter(dt);
   // 展开金尘在收起时快速退场；收卷火星只留在木轴附近且短命；环境浮尘保持原速
   parts.forEach(q => { q.x += q.vx * dt; q.y += q.vy * dt; q.life -= dt * (q.kind === 'open' && vel < -.02 ? 10 : q.kind === 'roll' && p < .02 ? 6 : 1); }); parts = parts.filter(q => q.life > 0);
   frame(now);
