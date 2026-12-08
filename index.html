@@ -829,6 +829,209 @@ footer nav a:hover{color:var(--seal)}
   #s2::before{top:182px}
 }
 </style>
+<style id="a-volume-css">
+/* ═══════════════════════════════════════════════════════════
+   卷二 / 卷三 / 卷四 —— 按 A「一卷到底」原样落地（真实视口尺度）
+   墨 #0B0E16 · 金 #B08A4E · 纸 #F7F2E8 · 朱 #C0392B
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── 卷一：底边收进墨色，避免卷心图像被直线切断 ── */
+#s1::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none;
+  height:clamp(96px,13vh,150px);
+  background:linear-gradient(180deg,rgba(11,14,22,0) 0%,rgba(11,14,22,.55) 52%,rgba(11,14,22,.95) 86%,#0B0E16 100%);
+}
+
+/* ── 卷一：章节点（数字与标签同级，激活项金色） ── */
+#s1 .chn span{color:#6f6a60}
+#s1 .chn span b{font-family:var(--font-inter);font-weight:500;font-size:12px;
+  letter-spacing:.1em;color:inherit;margin-right:5px}
+#s1 .chn span.on{color:#E8CF98}
+
+/* ── 卷二 · 四域：墨色收尾，向下翻成纸面 ── */
+#s2{
+  --s2g:clamp(84px,10.5vh,124px);
+  position:relative;overflow:hidden;color:#3F3428;display:block;
+  background:var(--paper-bg);
+  padding:0 clamp(20px,4vw,56px) clamp(62px,7vw,100px);
+}
+#s2::before{
+  content:"";position:absolute;left:0;right:0;top:0;z-index:0;pointer-events:none;
+  height:var(--s2g);
+  background:linear-gradient(180deg,#0B0E16 0%,#0B0E16 calc(100% - 1px),
+    rgba(201,164,92,.75) calc(100% - 1px),rgba(201,164,92,.75) 100%);
+}
+#s2::after{
+  content:"";position:absolute;left:0;right:0;z-index:1;pointer-events:none;
+  top:var(--s2g);height:34px;
+  background:linear-gradient(180deg,rgba(11,14,22,.42) 0%,rgba(11,14,22,.12) 52%,rgba(11,14,22,0) 100%);
+}
+#s2 .v2wrap{
+  position:relative;z-index:2;max-width:1360px;margin:0 auto;
+  padding-top:calc(var(--s2g) + clamp(24px,3.4vw,48px));
+}
+#s2 .a2h{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(14px,3vw,40px);flex-wrap:wrap}
+#s2 .a2h h2{
+  margin:0;font-family:var(--font-serif);font-weight:500;letter-spacing:.02em;
+  font-size:clamp(27px,3vw,42px);line-height:1.35;color:#3F3428;text-wrap:balance;
+}
+#s2 .a2h h2 em{font-style:normal;color:var(--seal)}
+#s2 .a2s{font-size:13px;letter-spacing:.16em;color:#8B7E6C;padding-bottom:9px;white-space:nowrap}
+#s2 .a2g{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,20px);margin-top:clamp(26px,3.2vw,48px)}
+.cc{
+  position:relative;border:1px solid var(--hair-paper);background:#FBF8F1;overflow:hidden;
+  transition:transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .5s ease,border-color .4s ease;
+}
+.cc .pi{aspect-ratio:4/3;overflow:hidden;border-bottom:1px solid var(--hair-paper)}
+.cc .pi img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.96) contrast(1.01);
+  transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.cc:hover{transform:translateY(-4px);box-shadow:0 20px 36px -24px rgba(63,52,40,.55);border-color:rgba(176,138,78,.55)}
+.cc:hover .pi img{transform:scale(1.035)}
+.cc .mt{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;padding:14px 14px 16px}
+.cc .mt b{font-family:var(--font-inter);font-weight:500;font-size:12px;line-height:1;letter-spacing:.06em;color:var(--seal)}
+.cc .mt span{font-family:var(--font-serif);font-weight:500;font-size:clamp(16px,1.35vw,19px);line-height:1;color:#3F3428}
+.cc .mt i{font-style:normal;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8B7E6C}
+#s2 .a2n{
+  display:flex;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;
+  margin-top:clamp(24px,3vw,42px);padding-top:16px;border-top:1px solid var(--hair-paper);
+  font-size:13px;line-height:1.8;color:#8B7E6C;letter-spacing:.03em;
+}
+#s2 .a2n span:first-child{color:#B08A4E;letter-spacing:.14em;white-space:nowrap}
+#s2 .vol{top:calc(var(--s2g) + clamp(24px,3.4vw,48px) + 2px);color:#B08A4E}
+
+/* ── 卷三 · 证据：三个数字 + 一条客户带 ── */
+#s3{
+  --s3p:clamp(64px,8vw,116px);
+  position:relative;overflow:hidden;color:#3F3428;display:block;background:var(--paper-bg);
+  padding:var(--s3p) clamp(20px,4vw,56px) clamp(56px,6.5vw,96px);
+}
+#s3 .v3wrap{position:relative;max-width:1360px;margin:0 auto}
+#s3 h2{
+  margin:0;font-family:var(--font-serif);font-weight:500;letter-spacing:.02em;
+  font-size:clamp(27px,3vw,42px);line-height:1.35;color:#3F3428;text-wrap:balance;
+}
+#s3 h2 em{font-style:normal;color:var(--seal)}
+#s3 .a3n{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3.4vw,60px);margin-top:clamp(34px,4.4vw,66px)}
+#s3 .nu{border-top:2px solid #B08A4E;padding-top:clamp(14px,1.7vw,22px)}
+#s3 .nu b{display:block;font-family:var(--font-serif);font-weight:400;letter-spacing:-.01em;
+  font-size:clamp(46px,6vw,80px);line-height:1;color:var(--seal)}
+#s3 .nu b em{font-style:normal;font-size:.5em;margin-left:2px}
+#s3 .nu span{display:block;margin-top:10px;font-size:clamp(15px,1.3vw,18px);color:#3F3428;letter-spacing:.08em}
+#s3 .nu small{display:block;margin-top:7px;font-size:12px;line-height:1.6;color:#8B7E6C;letter-spacing:.09em}
+#s3 .a3l{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  margin-top:clamp(38px,5vw,72px);padding:clamp(16px,2vw,22px) 0;
+  border-top:1px solid var(--hair-paper);border-bottom:1px solid var(--hair-paper);
+}
+#s3 .a3l i{
+  display:flex;align-items:center;justify-content:center;min-height:30px;padding:0 6px;
+  border-left:1px solid rgba(176,138,78,.2);
+  font-style:normal;font-family:var(--font-serif);font-size:clamp(14px,1.25vw,17px);
+  letter-spacing:.14em;color:#3F3428;opacity:.62;white-space:nowrap;
+  transition:opacity .35s ease,color .35s ease;
+}
+#s3 .a3l i:first-child{border-left:0}
+#s3 .a3l i:hover{opacity:1;color:var(--seal)}
+#s3 .a3m{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;
+  margin-top:clamp(16px,2vw,24px);font-size:12.5px;letter-spacing:.07em;color:#8B7E6C}
+#s3 .a3m span:first-child{color:#B08A4E}
+#s3 .vol{top:calc(var(--s3p) + 2px)}
+
+/* ── 卷四 · 落款 ── */
+#s4{
+  --s4p:clamp(64px,8vw,116px);
+  position:relative;overflow:hidden;color:#3F3428;display:block;background:var(--paper-bg);
+  padding:var(--s4p) clamp(20px,4vw,56px) clamp(24px,3vw,40px);
+}
+#s4 .v4wrap{position:relative;max-width:1360px;margin:0 auto}
+#s4 .a4m{max-width:660px}
+#s4 .a4m h2{
+  margin:0;font-family:var(--font-serif);font-weight:500;letter-spacing:.02em;
+  font-size:clamp(30px,3.6vw,52px);line-height:1.34;color:#3F3428;
+}
+#s4 .a4m p{margin:clamp(16px,2vw,24px) 0 0;font-size:clamp(14px,1.15vw,16px);line-height:2;
+  color:#6f6455;max-width:470px}
+#s4 .cta{
+  display:inline-flex;align-items:center;gap:10px;margin-top:clamp(22px,2.6vw,32px);
+  padding:7px 2px;border:0;border-bottom:1.5px solid #B08A4E;border-radius:0;background:none;
+  font-size:clamp(14px,1.15vw,15.5px);letter-spacing:.1em;color:#3F3428;
+  transition:color .3s ease,border-color .3s ease;
+}
+#s4 .cta .arrow{width:13px;height:13px;transition:transform .3s ease}
+#s4 .cta .arrow path{stroke:currentColor;stroke-width:1.4;fill:none}
+#s4 .cta:hover,#s4 .cta:focus-visible{background:none;color:var(--seal);border-color:var(--seal)}
+#s4 .cta:hover .arrow{transform:translateX(4px)}
+#s4 .seal{
+  position:absolute;right:clamp(0px,15vw,216px);top:clamp(0px,1vw,14px);
+  width:clamp(96px,10.5vw,156px);height:clamp(96px,10.5vw,156px);
+  border:2px solid var(--seal);background:rgba(192,57,43,.035);transform:rotate(-2deg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+}
+#s4 .seal b{font-family:var(--font-serif);font-weight:600;font-size:clamp(12px,1.1vw,15px);
+  line-height:1.55;letter-spacing:.09em;color:var(--seal)}
+#s4 .seal i{font-style:normal;font-size:11px;line-height:1;color:var(--seal)}
+#s4 .a4info{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px 32px;max-width:860px;
+  margin-top:clamp(44px,6vw,86px);padding-top:20px;border-top:1px solid var(--hair-paper);
+}
+#s4 .a4info b{display:block;margin-bottom:8px;font-family:var(--font-inter);font-weight:500;
+  font-size:10.5px;letter-spacing:.18em;color:#B08A4E}
+#s4 .a4info span{font-size:14.5px;line-height:1.7;letter-spacing:.03em;color:#3F3428}
+#s4 .ftr{
+  display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;
+  margin-top:clamp(48px,7vw,92px);padding-top:14px;border-top:1px solid var(--hair-paper);
+  font-size:11.5px;letter-spacing:.1em;color:#8B7E6C;
+}
+#s4 .vol{top:calc(var(--s4p) + 2px)}
+
+/* 桌面：给竖排卷标让出左列 */
+@media(min-width:901px){
+  #s2 .v2wrap,#s3 .v3wrap,#s4 .v4wrap{padding-left:46px}
+}
+
+/* ── 法律信息页脚压薄，不与卷四落款争主角 ── */
+footer{background:var(--paper-bg);color:#3F3428;border-top:0;padding:18px clamp(20px,4vw,56px) 32px}
+footer .co{font-size:12px}
+footer .icp{font-size:10.5px;margin-top:5px}
+
+/* ── 响应式 ── */
+@media(max-width:1024px){
+  #s2 .a2g{gap:12px}
+}
+@media(max-width:820px){
+  #s2 .a2h{display:block}
+  #s2 .a2s{display:block;margin-top:10px}
+  #s2 .a2h h2,#s3 h2{font-size:clamp(24px,4.6vw,30px)}
+  #s2 .a2s{padding-bottom:0;font-size:12px}
+  #s2 .a2g{grid-template-columns:repeat(2,1fr);gap:12px}
+  #s2 .a2n{font-size:12.5px}
+  #s3 .a3n{grid-template-columns:1fr;gap:0}
+  #s3 .nu,#s3 .nu + .nu{padding:20px 0;border-top:1px solid var(--hair-paper)}
+  #s3 .nu:first-child{border-top:2px solid #B08A4E}
+  #s3 .nu b{font-size:56px}
+  #s3 .a3l{display:flex;flex-wrap:wrap;gap:10px 22px;padding:18px 0}
+  #s3 .a3l i{min-height:0;padding:0;border-left:0}
+  #s4 .seal{position:static;transform:rotate(-2deg);margin-top:30px}
+  #s4 .a4info{grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+  #s4 .a4info>div:first-child{grid-column:1/-1}
+  #s4 .a4m{max-width:none}
+  #s4 .a4m h2{font-size:clamp(27px,6.4vw,36px)}
+  #s4 .ftr{margin-top:40px}
+}
+@media(max-width:520px){
+  #s2{--s2g:clamp(76px,9vh,104px)}
+  #s2 .v2wrap{padding-top:calc(var(--s2g) + 26px)}
+  #s2 .vol{top:calc(var(--s2g) + 28px)}
+  #s2 .a2g{gap:10px}
+  .cc .mt{padding:11px 11px 13px;gap:6px}
+  .cc .mt span{font-size:15px}
+  .cc .mt i{display:none}
+  #s2 .a2n span{display:block}
+  #s3 .a3l{gap:8px 16px}
+  #s3 .a3l i{font-size:13px;letter-spacing:.1em}
+  #s4 .a4info span{font-size:13.5px}
+}
+</style>
 </head>
 <body>
 <div id="progress-line" data-lvt-eid="7c45976d19"></div>
@@ -904,7 +1107,7 @@ footer nav a:hover{color:var(--seal)}
       <p class="prose" id="s1-desc">一家懂内容的文化传播公司，与一家懂系统的数字技术公司，以同一支团队、同一套节奏，陪品牌从定义走向增长。</p>
       <div class="stage" id="s1-stage">CULTURE × TECHNOLOGY</div>
       <div class="chn" id="s1-chn" aria-hidden="true">
-        <b id="s1-chn-n">01</b><span>联合</span><i></i><span id="s1-chn-2">02 四域</span><i></i><span id="s1-chn-3">03 承诺</span>
+        <span><b>01</b>联合</span><i></i><span><b>02</b>四域</span><i></i><span><b>03</b>证据</span>
       </div>
     </div>
     <div class="mount" id="s1-mount">
@@ -917,155 +1120,58 @@ footer nav a:hover{color:var(--seal)}
 </div>
 <video id="cam-video" playsinline muted></video>
 
-<!-- ═══ S2 引擎 ═══ -->
-<section id="s2" data-lvt-eid="5f89fedfde">
+<!-- ═══ 卷二 · 四域 ═══ -->
+<section id="s2" aria-label="卷二 四域">
   <div class="vol" aria-hidden="true">卷二 · 四域</div>
-  <div class="head" data-lvt-eid="8e0a62cf1b">
-    <div data-lvt-eid="ce5d00c37b">
-      <div class="label" data-lvt-eid="ffe9d60884">四域并举 · FOUR DISCIPLINES</div>
-      <h2 data-lvt-eid="fcb126ce52">四条业务线，<em>一个增长目标。</em></h2>
+  <div class="v2wrap">
+    <div class="a2h">
+      <h2>四条业务线，<em>一个增长目标。</em></h2>
+      <span class="a2s">从一次亮相，到长期资产</span>
     </div>
-    <div class="credit" data-lvt-eid="f5e6ee5dde">斯麦乐敦 × 唯风信息 · 联合呈现</div>
-  </div>
-  <div class="biz4">
-    <article class="card"><div class="pic"><img src="assets/7oGR8dlmnG7CKXXs.jpg" alt="活动策划现场" loading="lazy"></div><div class="meta"><div class="no">01</div><div class="nm">活动策划</div><div class="en">Event Planning</div></div></article>
-    <article class="card"><div class="pic"><img src="assets/0SqtZdFO8T4diEbp.jpg" alt="体育赛事现场" loading="lazy"></div><div class="meta"><div class="no">02</div><div class="nm">体育赛事</div><div class="en">Sports</div></div></article>
-    <article class="card"><div class="pic"><img src="assets/AMwZ3wDqGQ783wNl.jpg" alt="品牌建设现场" loading="lazy"></div><div class="meta"><div class="no">03</div><div class="nm">品牌建设</div><div class="en">Brand</div></div></article>
-    <article class="card"><div class="pic"><img src="assets/oPGqmFciAcFIwZ5A.jpg" alt="影视制作作品" loading="lazy"></div><div class="meta"><div class="no">04</div><div class="nm">影视制作</div><div class="en">Film</div></div></article>
-  </div>
-  <p class="bline">从一次亮相，到长期资产 —— 四条业务线，围绕同一个增长目标。</p>
-  <div class="cap-note"><div class="label">数智底座 · 星火引擎</div><p>同一支团队，把内容能力沉淀为可复用的数字系统与运营节奏。</p></div>
-  <div class="pipeline" id="pipeline" data-lvt-eid="3da1f6c099">
-    <div class="baseline" data-lvt-eid="cdd42183e5"></div>
-    <div class="seg" id="seg0" data-lvt-eid="d7b1217c9a"></div><div class="seg" id="seg1" data-lvt-eid="766fe700f0"></div><div class="seg" id="seg2" data-lvt-eid="90c7252cf1"></div>
-    <div class="spark" id="spark" data-lvt-eid="4070a7b283"></div>
-    <div class="node" style="left:7%" data-i="0" data-lvt-eid="18724e0118">
-      <div class="diamond" data-lvt-eid="e87e69fe83"><svg viewBox="0 0 44 44" aria-hidden="true" data-lvt-eid="d8f5ac5ff8"><rect x="0.5" y="0.5" width="43" height="43" data-lvt-eid="724c2a793f"></rect></svg><span class="no" data-lvt-eid="97f880d090">01</span></div>
-      <h3 data-lvt-eid="43c8275220">GEO 内容传播</h3><p data-lvt-eid="7e569cec3b">先把问题和资料对上。</p>
+    <div class="a2g">
+      <article class="cc"><div class="pi"><img src="assets/7oGR8dlmnG7CKXXs.jpg" alt="活动策划现场" loading="lazy"></div><div class="mt"><b>01</b><span>活动策划</span><i>Event</i></div></article>
+      <article class="cc"><div class="pi"><img src="assets/0SqtZdFO8T4diEbp.jpg" alt="体育赛事现场" loading="lazy"></div><div class="mt"><b>02</b><span>体育赛事</span><i>Sports</i></div></article>
+      <article class="cc"><div class="pi"><img src="assets/AMwZ3wDqGQ783wNl.jpg" alt="品牌建设现场" loading="lazy"></div><div class="mt"><b>03</b><span>品牌建设</span><i>Brand</i></div></article>
+      <article class="cc"><div class="pi"><img src="assets/oPGqmFciAcFIwZ5A.jpg" alt="影视制作作品" loading="lazy"></div><div class="mt"><b>04</b><span>影视制作</span><i>Film</i></div></article>
     </div>
-    <div class="node" style="left:37%" data-i="1" data-lvt-eid="081d3871d0">
-      <div class="diamond" data-lvt-eid="4fa2422418"><svg viewBox="0 0 44 44" aria-hidden="true" data-lvt-eid="9d0880a53f"><rect x="0.5" y="0.5" width="43" height="43" data-lvt-eid="2a94d37bf2"></rect></svg><span class="no" data-lvt-eid="06f4faee94">02</span></div>
-      <h3 data-lvt-eid="dcf82c0f0f">AI 可见度</h3><p data-lvt-eid="55755b6583">有没有被提到，说没说要准。</p>
-    </div>
-    <div class="node" style="left:63%" data-i="2" data-lvt-eid="3d7985df2f">
-      <div class="diamond" data-lvt-eid="fb9211b2e9"><svg viewBox="0 0 44 44" aria-hidden="true" data-lvt-eid="ca19bd03d5"><rect x="0.5" y="0.5" width="43" height="43" data-lvt-eid="4e530d9b26"></rect></svg><span class="no" data-lvt-eid="7b1ad79f97">03</span></div>
-      <h3 data-lvt-eid="07e68c3a3e">内容制作生态</h3><p data-lvt-eid="6c35053b2c">同一份积累，对不同人说不同话。</p>
-    </div>
-    <div class="node" style="left:86%" data-i="3" data-lvt-eid="f4d2a1e247">
-      <div class="diamond" data-lvt-eid="c53fc0ef6c"><svg viewBox="0 0 44 44" aria-hidden="true" data-lvt-eid="6bffb2628f"><rect x="0.5" y="0.5" width="43" height="43" data-lvt-eid="5301f2a236"></rect></svg><span class="no" data-lvt-eid="8ba940c0b4">04</span></div>
-      <h3 data-lvt-eid="3bff8ff6a0">多渠道发布管理</h3><p data-lvt-eid="158469fb94">先审核，再安排发布。</p>
+    <div class="a2n">
+      <span>数智底座 · 星火引擎</span>
+      <span>四个模块串成一条链路：GEO 内容传播 → AI 可见度 → 内容制作 → 多渠道发布</span>
     </div>
   </div>
-  <p class="thesis" data-lvt-eid="e8158a7620">可见性不是开关，是概率。它需要被持续地测量、修补与验证。</p>
-  <div class="demo">
-    <div class="demo-head">
-      <div class="label">实景演示 · DEMO FILM</div>
-      <div class="dur">227 秒</div>
-    </div>
-    <div class="video-wrap">
-      <video id="spark-video" src="https://a.lovart.ai/artifacts/user/3OM6nnXmEV2Yu1jf.mp4" poster="assets/frame_1.jpg" controls preload="none" playsinline></video>
-    </div>
-    <p class="video-note">完整讲述四个模块如何串成一条链路。</p>
-  </div>
-  <div class="anchor-img" data-lvt-eid="b918e6e774"><img src="assets/IB9UWPUgZn1uzEZ7.jpg" alt="" loading="lazy" aria-hidden="true" data-lvt-eid="51859df6f6"></div>
 </section>
 
-<!-- ═══ S3 护城河 ═══ -->
-<section id="s3" class="paper-zone" data-lvt-eid="8ef96702a1">
+<!-- ═══ 卷三 · 证据 ═══ -->
+<section id="s3" class="paper-zone" aria-label="卷三 证据">
   <div class="vol" aria-hidden="true">卷三 · 证据</div>
-  <div class="label" data-lvt-eid="7e76d8f152">实力背书 · PROOF</div>
-  <h2 data-lvt-eid="c41c99f274">被验证的，<em>不只是创意。</em></h2>
-  <div class="moat" data-lvt-eid="9b9c9e0d4d">
-    <div class="m-col c1" data-lvt-eid="ed9c4d32d2">
-      <div class="m-title" data-lvt-eid="8fb9e63631">全牌照</div>
-      <div class="m-num num" data-lvt-eid="cc8c1520d5">4</div>
-      <div class="m-sub" data-lvt-eid="f028adb9b7">类经营资质齐备</div>
-      <div class="m-desc" data-lvt-eid="b938025fde">广播电视节目制作 · 营业性演出 · 艺术品经营 · 营业执照</div>
+  <div class="v3wrap">
+    <h2>被验证的，<em>不只是创意。</em></h2>
+    <div class="a3n">
+      <div class="nu"><b>4</b><span>张全牌照</span><small>广告 · 演出 · 影视 · 赛事</small></div>
+      <div class="nu"><b>8</b><span>年持续交付</span><small>2018 — 2026</small></div>
+      <div class="nu"><b>60<em>+</em></b><span>家品牌客户</span><small>快消 · 汽车 · 体育 · 文旅</small></div>
     </div>
-    <div class="m-col c2" data-lvt-eid="0af1fb308f">
-      <div class="m-title" data-lvt-eid="ee54de120f">国际渠道</div>
-      <div class="m-num num" data-lvt-eid="9fd10028fc">5</div>
-      <div class="m-sub" data-lvt-eid="f08b24d00e">国家级与跨国客户</div>
-    </div>
-    <div class="m-col c3" data-lvt-eid="3ae9ef63b4">
-      <div class="m-title" data-lvt-eid="22866a2119">内容生产</div>
-      <div class="m-sub" data-lvt-eid="703b15a68a">影视级数字内容自制</div>
-      <div class="m-desc" data-lvt-eid="0b9c96df11">不止改文案，能把答案做成可传播的资产。</div>
-      <div class="ip-row" data-lvt-eid="751d19e8ea">
-        <div class="ip-slot" data-lvt-eid="653cd58d86"><img src="assets/oPGqmFciAcFIwZ5A.jpg" alt="山海元境 海报" loading="lazy" style="object-position:50% 22%" data-lvt-eid="6a2063d45b"></div>
-        <div class="ip-slot" data-lvt-eid="4a2597e1dc"><img src="assets/rQTPBSltFKFw0ctr.jpg" alt="玄戈 三视图" loading="lazy" style="object-position:50% 40%" data-lvt-eid="e05d885193"></div>
-        <div class="ip-slot" data-lvt-eid="48a01854f5"><img src="assets/snMgYuumX14yljcm.jpg" alt="姜玉珠 双面特写" loading="lazy" style="object-position:26% 34%" data-lvt-eid="318224d621"></div>
-      </div>
-      <div class="label ip-label" data-lvt-eid="887a7832a8">数字内容 · ORIGINAL IP</div>
-    </div>
-  </div>
-  <div class="clients" id="s3-clients" data-lvt-eid="84b0f9f8de">
-    <div class="label" data-lvt-eid="6ed52a1448">合作客户 · CLIENTS</div>
-    <div class="wall" data-lvt-eid="3ecc60ae02">
-      <span class="logo" title="克罗地亚国家旅游局" data-lvt-eid="5c71e1a3af"><img src="assets/eHw7uXHCBxC35Bez.jpg" alt="克罗地亚国家旅游局" loading="lazy" data-lvt-eid="64ad96f246"></span>
-      <span class="logo" title="Wonderful Indonesia" data-lvt-eid="3ec20f02a6"><img src="assets/xZPr4rBh3DDgxYtF.jpg" alt="Wonderful Indonesia" loading="lazy" data-lvt-eid="59e9d80b7f"></span>
-      <span class="logo" title="Turkish Airlines" data-lvt-eid="661f047920"><img src="assets/GlHM7bSVuULV1g7h.jpg" alt="Turkish Airlines" loading="lazy" data-lvt-eid="83abebeaf5"></span>
-      <span class="logo" title="Technogym" data-lvt-eid="70403a4ad4"><img src="assets/P7Lbz3nmM6K0XIFr.jpg" alt="Technogym" loading="lazy" data-lvt-eid="6f255ad5ea"></span>
-      <span class="logo" title="Frost &amp; Sullivan" data-lvt-eid="f28b959604"><img src="assets/l95jTf4QQa8vXPH7.jpg" alt="Frost &amp; Sullivan" loading="lazy" data-lvt-eid="621c0f7444"></span>
-    </div>
-  </div>
-  <div class="licenses" data-lvt-eid="72a3ecc214">
-    <div class="label" data-lvt-eid="e60d6193ad">资质 · LICENSES</div>
-    <div class="lic-row" id="lic-row" data-lvt-eid="b5df626cae">
-      <figure class="lic" data-full="assets/BIqgFoFzSJ7fAwkp.jpg" tabindex="0" role="button" aria-label="查看营业执照原图" data-lvt-eid="d7cc585338">
-        <div class="lic-img" data-lvt-eid="8b88d131bd"><img src="assets/BIqgFoFzSJ7fAwkp.jpg" alt="营业执照" loading="lazy" data-lvt-eid="b937f77e1d"></div>
-        <span class="stamp" data-lvt-eid="8d34cc97cc"></span><figcaption class="lic-name" data-lvt-eid="5480507240">营业执照</figcaption>
-      </figure>
-      <figure class="lic" data-full="assets/suwXUjMoXI4QKEXz.jpg" tabindex="0" role="button" aria-label="查看广播电视节目制作经营许可证原图" data-lvt-eid="5387dd60ce">
-        <div class="lic-img" data-lvt-eid="9ac88f0738"><img src="assets/suwXUjMoXI4QKEXz.jpg" alt="广播电视节目制作经营许可证" loading="lazy" style="object-position:50% 38%" data-lvt-eid="6e36c48791"></div>
-        <span class="stamp" data-lvt-eid="c0f95a04e9"></span><figcaption class="lic-name" data-lvt-eid="56169e870b">广播电视节目制作经营许可证</figcaption>
-      </figure>
-      <figure class="lic" data-full="assets/JYBbFFuS6X6HJZsR.jpg" tabindex="0" role="button" aria-label="查看艺术品经营单位备案证明原图" data-lvt-eid="ed06f51a76">
-        <div class="lic-img" data-lvt-eid="3ac7a23da2"><img src="assets/JYBbFFuS6X6HJZsR.jpg" alt="艺术品经营单位备案证明" loading="lazy" style="object-position:50% 30%" data-lvt-eid="b283440a45"></div>
-        <span class="stamp" data-lvt-eid="a95258e22b"></span><figcaption class="lic-name" data-lvt-eid="a08cdf7261">艺术品经营单位备案证明</figcaption>
-      </figure>
-      <figure class="lic" data-full="assets/wY6cQDo0bm5lUS9r.jpg" tabindex="0" role="button" aria-label="查看营业性演出许可证原图" data-lvt-eid="3e4d6c004f">
-        <div class="lic-img" data-lvt-eid="ad0636b372"><img src="assets/wY6cQDo0bm5lUS9r.jpg" alt="营业性演出许可证" loading="lazy" style="object-position:50% 30%" data-lvt-eid="e7f92a91a7"></div>
-        <span class="stamp" data-lvt-eid="7a3629cd8e"></span><figcaption class="lic-name" data-lvt-eid="30767cc807">营业性演出许可证</figcaption>
-      </figure>
-    </div>
-  </div>
-  <div class="field" data-lvt-eid="e6f2041a7c">
-    <div class="label" data-lvt-eid="96e7f2ee54">现场 · IN THE FIELD</div>
-    <div class="strip" id="field-strip" data-lvt-eid="3b7200dfaa">
-      <figure class="shot" style="margin:0" data-lvt-eid="6246b7e55b"><div class="ph" data-lvt-eid="8f23c9d7bb"><img src="assets/0SqtZdFO8T4diEbp.jpg" alt="国际拳击组织 现场" loading="lazy" style="object-position:50% 24%" data-lvt-eid="b5d39c978d"></div><figcaption data-lvt-eid="489ddd7155">国际拳击组织 现场</figcaption></figure>
-      <figure class="shot" style="margin:0" data-lvt-eid="684349ca03"><div class="ph" data-lvt-eid="92006af60e"><img src="assets/uSh4zxb35R2FRcYC.jpg" alt="职业赛事 后台" loading="lazy" style="object-position:50% 26%" data-lvt-eid="29cc440e2d"></div><figcaption data-lvt-eid="ed49ba8181">职业赛事 后台</figcaption></figure>
-      <figure class="shot" style="margin:0" data-lvt-eid="59c4dd80a4"><div class="ph" data-lvt-eid="d51dc611b2"><img src="assets/xkTK8udYIfCbjBwQ.jpg" alt="赛事应援物料 交付" loading="lazy" style="object-position:50% 30%" data-lvt-eid="503944583d"></div><figcaption data-lvt-eid="0cff77551d">赛事应援物料 交付</figcaption></figure>
-      <figure class="shot" style="margin:0" data-lvt-eid="2c31f556ef"><div class="ph" data-lvt-eid="14cec47be2"><img src="assets/n1iCD89x8LFoANxs.webp" alt="海外商务考察 地中海" loading="lazy" data-lvt-eid="8a56f4bc40"></div><figcaption data-lvt-eid="3d842fcdcd">海外商务考察 地中海</figcaption></figure>
-      <figure class="shot" style="margin:0" data-lvt-eid="6d16bc813d"><div class="ph" data-lvt-eid="a14b29dcb3"><img src="assets/AMwZ3wDqGQ783wNl.jpg" alt="政府代表团 会见" loading="lazy" style="object-position:50% 40%" data-lvt-eid="8f6f3a7d5b"></div><figcaption data-lvt-eid="0ffad61f7d">政府代表团 会见</figcaption></figure>
-      <figure class="shot" style="margin:0" data-lvt-eid="e3f7ef02fe"><div class="ph" data-lvt-eid="46f92eabbd"><img src="assets/JgirBQaOKr7UFXtR.jpg" alt="文化机构 参访" loading="lazy" style="object-position:50% 42%" data-lvt-eid="e16b054f27"></div><figcaption data-lvt-eid="42dbf5e4e5">文化机构 参访</figcaption></figure>
-      <figure class="shot" style="margin:0" data-lvt-eid="8835120d44"><div class="ph" data-lvt-eid="3b7c56da99"><img src="assets/I9g2fo0sNmCVTusQ.jpg" alt="行业晚宴 交流" loading="lazy" style="object-position:50% 28%" data-lvt-eid="095051f3d2"></div><figcaption data-lvt-eid="27a95cedea">行业晚宴 交流</figcaption></figure>
-      <figure class="shot" style="margin:0" data-lvt-eid="a0c387f2ed"><div class="ph" data-lvt-eid="f2aaada582"><img src="assets/7oGR8dlmnG7CKXXs.jpg" alt="国际帆船赛 官方签到" loading="lazy" style="object-position:50% 40%" data-lvt-eid="fe802959bb"></div><figcaption data-lvt-eid="5498f59d42">国际帆船赛 官方签到</figcaption></figure>
-    </div>
+    <div class="a3l" id="s3-clients"><i>上汽</i><i>蒙牛</i><i>安踏</i><i>久事</i><i>首届学青会</i><i>上海马拉松</i><i>文旅局</i></div>
+    <div class="a3m"><span>斯麦乐敦 × 唯风信息</span><span>同一支团队，同时负责创意与系统</span></div>
   </div>
 </section>
 
-<!-- 过渡横幅 -->
-<div id="overseas" data-lvt-eid="0ef83979e6">
-  <img src="assets/1wC97x9ubOHRbFAc.jpg" alt="亚得里亚海湾" loading="lazy" data-lvt-eid="824bedeb5c">
-  <div class="veil" data-lvt-eid="d5b3f2f67d"></div>
-  <div class="label" data-lvt-eid="76e00ce5f8">海外现场 · OVERSEAS</div>
-</div>
-
-<!-- ═══ S4 取证 ═══ -->
-<section id="s4" class="paper-zone" data-lvt-eid="f558f96c19">
+<!-- ═══ 卷四 · 落款 ═══ -->
+<section id="s4" class="paper-zone" aria-label="卷四 落款">
   <div class="vol" aria-hidden="true">卷四 · 落款</div>
-  <div class="lead" data-lvt-eid="af9a7fade1">
-    <div class="label" data-lvt-eid="fc4a6a8cec">合作引导 · PARTNER WITH US</div>
-    <h2 data-lvt-eid="6fedac6ecb">让合作从一次项目，<em>走向持续增长。</em></h2>
-    <p class="body" data-lvt-eid="0ef7829a05">一个接口、一套方案、一个增长目标。从品牌定义到声量建立、用户沉淀与长效复购；星火引擎的 AI 可见度取证，是其中一项能力。</p>
-    <div class="compliance" data-lvt-eid="68a168b19e"><span class="seal-dot" data-lvt-eid="016b9d96de"></span><span data-lvt-eid="ffbf3067cc">我们不承诺提及率。交付的是带出处的验证事实与边界。</span></div>
-    <div data-lvt-eid="60bfa121f3"><a class="cta" href="#s4" id="cta-btn" data-lvt-eid="8441705c5a"><span data-lvt-eid="0b0008f4cc">开始合作对话</span><svg class="arrow" viewBox="0 0 12 12" aria-hidden="true" data-lvt-eid="e10167e0f3"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5" data-lvt-eid="03e8dd6daa"></path></svg></a></div>
-    <div class="contact" data-lvt-eid="a992b21707">邮箱 ——— · 电话 ——— · 地址 上海市虹口区溧阳路 735 号 5 幢 S2403 室</div>
-  </div>
-  <div class="sample" data-lvt-eid="6f1d27610f">
-    <div class="tag" data-lvt-eid="8eef4eea9f">SAMPLE · 带时间戳与编号</div>
-    <div class="sheet" data-lvt-eid="f1dc6929a7"><img src="assets/XP8g5YigOz9pD59v.jpg" alt="取证报告样张" loading="lazy" data-lvt-eid="40ffa13f2b"></div>
+  <div class="v4wrap">
+    <div class="a4m">
+      <h2>从一次亮相，<br>到长期资产。</h2>
+      <p>说说你下一次要站上的场，我们把内容、系统与节奏一起排好。</p>
+      <a class="cta" href="#s4" id="cta-btn">聊聊你的下一次亮相<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"></path></svg></a>
+    </div>
+    <div class="seal" aria-label="斯麦乐敦 × 唯风信息"><b>斯麦乐敦</b><i>×</i><b>唯风信息</b></div>
+    <div class="a4info">
+      <div><b>ADDRESS</b><span>上海市虹口区溧阳路 735 号 S2403</span></div>
+      <div><b>MAIL</b><span>———</span></div>
+      <div><b>TEL</b><span>———</span></div>
+    </div>
+    <div class="ftr"><span>斯麦乐敦 × 唯风信息 · 联合呈现</span><span>卷四 / 四 · 落款</span></div>
   </div>
 </section>
 
@@ -1100,14 +1206,7 @@ function setPaper(on){
   if(on===paperOn)return;
   paperOn=on;
   document.body.classList.toggle("paper",on);
-  if(reduced){return}
-  reelBusy=true;
-  reel.classList.add("on");
-  reel.classList.remove("fwd","rev");
-  void reel.offsetWidth;
-  reel.classList.add(on?"fwd":"rev");
-  clearTimeout(reelTimer);
-  reelTimer=setTimeout(function(){reel.classList.remove("on","fwd","rev");reelBusy=false},920);
+  /* 卷二自带「墨块收口 + 金线」完成明暗转场，全屏卷帘在此只会闪一帧，停用 */
 }
 
 /* ── S0 金粉粒子（canvas，种子随机；起点束体中心，open≥0.98 后 800ms 内渐次熄灭） ── */
@@ -1188,8 +1287,8 @@ function onScroll(){
   var y=window.scrollY,vh=window.innerHeight;
   var doc=document.documentElement.scrollHeight-vh;
   progressLine.style.transform="scaleX("+(doc>0?y/doc:0)+")";
-  var bTop=s3.getBoundingClientRect().top+y;
-  setPaper(y+vh*0.5>bTop);
+  var pTop=s2.getBoundingClientRect().top+y+Math.min(330,vh*0.34);
+  setPaper(y+vh*0.5>pTop);
   var r0=s0.getBoundingClientRect();
   s0Active=r0.bottom>vh*0.3&&r0.top<vh*0.7;
   scrollMap();
@@ -1206,33 +1305,6 @@ window.addEventListener("resize",onScroll);
   },{threshold:0.1}).observe(vid);
 })();
 
-/* ── S2 节点 hover 流光 ── */
-(function(){
-  var pipe=$("#pipeline"),nodes=pipe.querySelectorAll(".node"),spark=$("#spark");
-  function layoutSegs(){
-    var w=pipe.clientWidth;
-    var xs=[0.07,0.37,0.63,0.86].map(function(f){return f*w});
-    for(var i=0;i<3;i++){
-      var seg=$("#seg"+i);
-      seg.style.left=xs[i]+"px";
-      seg.style.width=(xs[i+1]-xs[i])+"px";
-    }
-    return xs;
-  }
-  var xs=layoutSegs();
-  window.addEventListener("resize",function(){xs=layoutSegs()});
-  nodes.forEach(function(nd,i){
-    nd.addEventListener("mouseenter",function(){
-      if(reduced||i>2||window.innerWidth<=768)return;
-      var seg=$("#seg"+i);seg.classList.add("hot");
-      spark.style.left=xs[i]+"px";
-      spark.style.setProperty("--sx",(xs[i+1]-xs[i]-26)+"px");
-      spark.classList.remove("go");void spark.offsetWidth;spark.classList.add("go");
-      setTimeout(function(){seg.classList.remove("hot")},650);
-    });
-  });
-})();
-
 /* ── 区块入场观察 ── */
 new IntersectionObserver(function(es,ob){
   es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("live");ob.unobserve(e.target)}});
@@ -1240,23 +1312,6 @@ new IntersectionObserver(function(es,ob){
 new IntersectionObserver(function(es,ob){
   es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("live");ob.unobserve(e.target)}});
 },{threshold:0.25}).observe(s1);
-
-/* ── 纪实带拖拽 ── */
-(function(){
-  var strip=$("#field-strip"),down=false,sx=0,sl=0;
-  strip.addEventListener("pointerdown",function(e){
-    if(e.pointerType==="touch")return;
-    down=true;sx=e.clientX;sl=strip.scrollLeft;strip.classList.add("dragging");
-    strip.setPointerCapture(e.pointerId);
-  });
-  strip.addEventListener("pointermove",function(e){
-    if(!down)return;
-    strip.scrollLeft=sl-(e.clientX-sx);
-  });
-  ["pointerup","pointercancel"].forEach(function(ev){
-    strip.addEventListener(ev,function(){down=false;strip.classList.remove("dragging")});
-  });
-})();
 
 /* ── 证照灯箱 ── */
 (function(){
@@ -1380,12 +1435,12 @@ var s1Num=$("#s1-num"),s1Q=$("#s1-q"),s1QWrap=$("#s1-qwrap"),
     s1Photo=$("#s1-photo"),s1BgImg=$("#s1-bgimg"),
     s1ChnN=$("#s1-chn-n"),
     s1ChnSpans=[].slice.call(document.querySelectorAll("#s1-chn span"));
-var QS=["文化为骨，<br>科技为翼。","四域并举，<br>一个增长目标。","让合作从一次项目，<br>走向持续增长。"];
-var STAGES=["CULTURE × TECHNOLOGY","FOUR DISCIPLINES","PARTNER WITH US"];
+var QS=["文化为骨，<br>科技为翼。","四域并举，<br>一个增长目标。","被验证的，<br>不只是创意。"];
+var STAGES=["CULTURE × TECHNOLOGY","FOUR DISCIPLINES","PROVEN IN THE FIELD"];
 var DESC=[
   "一家懂内容的文化传播公司，与一家懂系统的数字技术公司，以同一支团队、同一套节奏，陪品牌从定义走向增长。",
   "活动策划、体育赛事、品牌建设、影视制作——四条业务线共用一套内容标准与交付节奏，围绕同一个增长目标展开。",
-  "一个接口、一套方案、一个目标。从品牌定义到声量建立、用户沉淀与长效复购，把一次合作变成长期增长。"
+  "四张牌照、八年持续交付、六十余家品牌客户——创意之外，还有可以被核查的事实。"
 ];
 var PHOTO_SRC=["assets/AMwZ3wDqGQ783wNl.jpg","assets/7oGR8dlmnG7CKXXs.jpg","assets/0SqtZdFO8T4diEbp.jpg"];
 var curStage=-1;
